@@ -38,7 +38,7 @@ def source_links(folder):
     return links
 
 
-def mod_page(path):
+def mod_page(path, all_ids, all_numbers):
     folder = path.parent
     manifest = ET.parse(path, parser=ET.XMLParser(target=ET.TreeBuilder(insert_comments=True))).getroot()
     meta = folder / "catalogue.json"
@@ -87,6 +87,11 @@ def mod_page(path):
     if unknown := extra.keys() - active:
         raise ValueError(f"{meta}: unknown patch IDs {sorted(unknown)}")
 
+    if all_ids.intersection(active | retired.keys()) or all_numbers.intersection(used):
+        raise ValueError(f"{path}: patch IDs and numbers must be unique across mods, including retired fixes")
+    all_ids.update(active | retired.keys())
+    all_numbers.update(used)
+
     lines = [f"# {name} patches", "", f"[All mods](../../README.md) | [Manifest](patches.xml) | [Signed packs]({FEED})",
              "", "Choose a patch name to read its source. A linked pull request covers the same problem "
              "and may use a different approach. Check the pull request for its current status.", "",
@@ -108,8 +113,9 @@ def mod_page(path):
 
 def pages():
     rows = []
+    all_ids, all_numbers = set(), set()
     for path in sorted((ROOT / "patches").glob("*/patches.xml")):
-        row, body = mod_page(path)
+        row, body = mod_page(path, all_ids, all_numbers)
         rows.append(row)
         yield path.with_name("README.md"), body
     if not rows:
