@@ -84,8 +84,8 @@
   <patch number="27" id="rainmeadow.moth-life" revision="1" modules="6ee103bb-564b-4435-a94d-1bf3531bff11 eb0c17cd-0935-4a35-839d-f843120d01cb" name="Living moths appearing dead">
     Fixes living moths looking dead to other players when your game controls the moth.
   </patch>
-  <patch number="28" id="rainmeadow.room-popcorn" revision="1" modules="6ee103bb-564b-4435-a94d-1bf3531bff11 eb0c17cd-0935-4a35-839d-f843120d01cb" name="Duplicate popcorn plants">
-    Prevents your game from adding an extra popcorn plant when several players enter a room together. Players without this fix can still create duplicates.
+  <patch number="28" id="rainmeadow.room-popcorn" revision="2" modules="6ee103bb-564b-4435-a94d-1bf3531bff11 eb0c17cd-0935-4a35-839d-f843120d01cb" name="Popcorn plants on room entry">
+    Stops the game from freezing when you enter a room with popcorn plants and prevents extra plants when players arrive together. Players without this fix can still create duplicates.
   </patch>
   <patch number="29" id="rainmeadow.saint-rubicon" revision="1" modules="6ee103bb-564b-4435-a94d-1bf3531bff11 eb0c17cd-0935-4a35-839d-f843120d01cb" name="Saint’s Rubicon entrance">
     Fixes players getting stranded outside Rubicon when another player finishes Saint’s descent. Each player left behind needs this fix.

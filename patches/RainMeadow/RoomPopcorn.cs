@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Reflection;
+using System.Reflection.Emit;
 using System.Runtime.CompilerServices;
 using HarmonyLib;
 using RWCompanion.Mod;
@@ -22,28 +23,53 @@ public sealed class RoomPopcorn() : MeadowPatch(28)
         var room = target.GetType("RainMeadow.RoomSession", true)!;
         var activate = AccessTools.DeclaredMethod(room, "ActivateImpl", Type.EmptyTypes)
             ?? throw new MissingMethodException(room.FullName, "ActivateImpl");
-        var plant = Type.GetType("SeedCob, Assembly-CSharp", true)!;
-        var place = AccessTools.DeclaredMethod(plant, "PlaceInRoom", [plant.Assembly.GetType("Room", true)!])
-            ?? throw new MissingMethodException(plant.FullName, "PlaceInRoom");
+        var gameRoom = Type.GetType("Room, Assembly-CSharp", true)!;
+        var loaded = AccessTools.DeclaredMethod(gameRoom, "Loaded", Type.EmptyTypes)
+            ?? throw new MissingMethodException(gameRoom.FullName, "Loaded");
         harmony.Patch(activate, prefix: new HarmonyMethod(typeof(RoomPopcorn), nameof(Activate)));
-        harmony.Patch(place, prefix: new HarmonyMethod(typeof(RoomPopcorn), nameof(Place)));
+        harmony.Patch(loaded, transpiler: new HarmonyMethod(typeof(RoomPopcorn), nameof(DelayPlants)));
     }
 
-    private static bool Place(object __instance, object __0)
+    private static IEnumerable<CodeInstruction> DelayPlants(IEnumerable<CodeInstruction> instructions, ILGenerator generator)
     {
-        if (GameAccess.Get(_manager, "lobby") == null) return true;
-        var room = GameAccess.Get(__0, "abstractRoom");
+        // Meadow adds the plant at the end of PlaceInRoom even when a prefix skips its initialization.
+        var code = instructions.ToList();
+        int sites = 0;
+        for (int i = code.Count - 6; i >= 1; i--)
+        {
+            if (code[i].operand is not MethodInfo { Name: "Realize", DeclaringType.Name: "AbstractPhysicalObject" } ||
+                !code[i - 1].IsLdloc() || !code[i + 1].IsLdloc() || !Equals(code[i - 1].operand, code[i + 1].operand) ||
+                code[i + 2].operand is not FieldInfo { Name: "realizedObject" } || code[i + 3].opcode != OpCodes.Ldarg_0 ||
+                code[i + 4].operand is not MethodInfo { Name: "PlaceInRoom", DeclaringType.Name: "PhysicalObject" }) continue;
+
+            var skip = generator.DefineLabel();
+            code[i + 5].labels.Add(skip);
+            code.InsertRange(i, [
+                new CodeInstruction(OpCodes.Ldarg_0).MoveLabelsFrom(code[i]),
+                CodeInstruction.Call(typeof(RoomPopcorn), nameof(Defer)),
+                new(OpCodes.Brtrue, skip),
+                code[i - 1].Clone()
+            ]);
+            sites++;
+        }
+        if (sites != 2) throw new InvalidOperationException("The room's popcorn plant placement has changed.");
+        return code;
+    }
+
+    private static bool Defer(object cob, object gameRoom)
+    {
+        if (GameAccess.Get(_manager, "lobby") == null || cob.GetType().FullName != "SeedCob+AbstractSeedCob") return false;
+        var room = GameAccess.Get(gameRoom, "abstractRoom");
         if (GameAccess.Get(room, "firstTimeRealized") is not true ||
-            ReferenceEquals(GameAccess.Get(room, "realizedRoom"), __0) ||
-            GameAccess.Get(__instance, "AbstractCob") is not { } cob ||
+            ReferenceEquals(GameAccess.Get(room, "realizedRoom"), gameRoom) ||
             !Equals(GameAccess.Get(cob, "originRoom"), GameAccess.Get(room, "index")) ||
             _rooms.Find(room) is not { } session || GameAccess.Get(session, "isActive") is not false ||
             _objects.Find(cob) != null || GameAccess.Get(room, "entities") is not IList entities)
-            return true;
+            return false;
 
         // Room.Loaded creates the local plant before Meadow assigns a room owner.
         int index = entities.IndexOf(cob);
-        if (index < 0) return true;
+        if (index < 0) return false;
         if (!Pending.TryGetValue(session, out var plants))
         {
             plants = new List<object>();
@@ -53,7 +79,7 @@ public sealed class RoomPopcorn() : MeadowPatch(28)
         }
         plants.Add(cob);
         entities.RemoveAt(index);
-        return false;
+        return true;
     }
 
     private static void Activate(object __instance)
