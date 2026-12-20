@@ -135,58 +135,58 @@
   <patch number="44" id="rainmeadow.room-reattachment" revision="1" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Carried items appearing twice">
     Fixes seeing the same item twice when another player carries it into your room.
   </patch>
-  <patch number="46" id="rainmeadow.flower-bites" revision="1" name="Extra petals on karma flowers" scope="shared" beta="true" modules="eb0c17cd-0935-4a35-839d-f843120d01cb">
-    Stops a partly used karma flower from looking whole to a player who joins late. Both players must turn this on.
+  <patch number="46" id="rainmeadow.flower-bites" revision="2" name="Extra petals on karma flowers" scope="shared" modules="eb0c17cd-0935-4a35-839d-f843120d01cb">
+    Stops a partly used karma flower from looking whole to a player who joins late. Both players need this fix.
   </patch>
-  <patch number="47" id="rainmeadow.hazer-bites" revision="1" name="Extra bites on Hazers" scope="shared" beta="true" modules="eb0c17cd-0935-4a35-839d-f843120d01cb">
-    Fixes Hazers showing more bites left than they have when you join late. Both players must turn this on.
+  <patch number="47" id="rainmeadow.hazer-bites" revision="2" name="Extra bites on Hazers" scope="shared" modules="eb0c17cd-0935-4a35-839d-f843120d01cb">
+    Fixes Hazers showing more bites left than they have when you join late. Both players need this fix.
   </patch>
-  <patch number="48" id="rainmeadow.grub-beam" revision="1" name="Missing vulture grub beam" scope="shared" beta="true" modules="eb0c17cd-0935-4a35-839d-f843120d01cb">
+  <patch number="48" id="rainmeadow.grub-beam" revision="2" name="Missing vulture grub beam" scope="shared" modules="eb0c17cd-0935-4a35-839d-f843120d01cb">
     Fixes a missing beam or a wrong call result when you enter a room while a vulture grub is signalling. Both players need this fix.
   </patch>
-  <patch number="49" id="rainmeadow.cell-activity" revision="1" name="Rarefaction Cell looks inactive" scope="shared" beta="true" modules="eb0c17cd-0935-4a35-839d-f843120d01cb">
+  <patch number="49" id="rainmeadow.cell-activity" revision="2" name="Rarefaction Cell looks inactive" scope="shared" modules="eb0c17cd-0935-4a35-839d-f843120d01cb">
     Fixes an active Rarefaction Cell losing its glow and gravity effect for players who join late. Both players need this fix.
   </patch>
-  <patch number="50" id="rainmeadow.needle-shape" revision="1" name="Mismatched Spearmaster needles" scope="shared" beta="true" modules="eb0c17cd-0935-4a35-839d-f843120d01cb">
+  <patch number="50" id="rainmeadow.needle-shape" revision="2" name="Mismatched Spearmaster needles" scope="shared" modules="eb0c17cd-0935-4a35-839d-f843120d01cb">
     Fixes a Spearmaster needle looking different on another player’s screen. Both players need this fix.
   </patch>
-  <patch number="51" id="rainmeadow.worm-grass-burial" name="Bodies left behind in worm grass" revision="1" scope="shared" beta="true" modules="eb0c17cd-0935-4a35-839d-f843120d01cb">
-    Fixes a player’s body staying visible to others after worm grass pulls it underground. Both the player and the observer need to turn this on.
+  <patch number="51" id="rainmeadow.worm-grass-burial" name="Bodies left behind in worm grass" revision="2" scope="shared" modules="eb0c17cd-0935-4a35-839d-f843120d01cb">
+    Fixes a player’s body staying visible to others after worm grass pulls it underground. Both the player and the observer need this fix.
   </patch>
-  <patch number="52" id="rainmeadow.frog-feeding" name="Frogs that stop taking food" revision="1" scope="shared" beta="true" modules="eb0c17cd-0935-4a35-839d-f843120d01cb">
-    Fixes thrown frogs missing meals or staying inedible after three bites when players pass them back and forth. Everyone in the lobby needs to turn this on.
+  <patch number="52" id="rainmeadow.frog-feeding" name="Frogs that stop taking food" revision="2" scope="shared" modules="eb0c17cd-0935-4a35-839d-f843120d01cb">
+    Fixes thrown frogs missing meals or staying inedible after three bites when players pass them back and forth. Everyone in the lobby needs this fix.
   </patch>
-  <patch number="53" id="rainmeadow.saint-iterators" name="Saint ascending Moon or Five Pebbles" revision="1" scope="shared" beta="true" modules="eb0c17cd-0935-4a35-839d-f843120d01cb">
-    Keeps the host's save from forgetting that a guest ascended Moon or Five Pebbles as Saint. Everyone in the lobby must turn this on.
+  <patch number="53" id="rainmeadow.saint-iterators" name="Saint ascending Moon or Five Pebbles" revision="2" scope="shared" modules="eb0c17cd-0935-4a35-839d-f843120d01cb">
+    Keeps the host's save from forgetting that a guest ascended Moon or Five Pebbles as Saint. Everyone in the lobby needs this fix.
   </patch>
-  <patch number="54" id="rainmeadow.spearmaster-pebbles" name="Spearmaster's first meeting with Five Pebbles" revision="1" scope="shared" beta="true" modules="eb0c17cd-0935-4a35-839d-f843120d01cb">
-    Stops Spearmaster's first meeting with Five Pebbles from repeating after a guest meets him alone. Everyone in the lobby must turn this on.
+  <patch number="54" id="rainmeadow.spearmaster-pebbles" name="Spearmaster's first meeting with Five Pebbles" revision="2" scope="shared" modules="eb0c17cd-0935-4a35-839d-f843120d01cb">
+    Stops Spearmaster's first meeting with Five Pebbles from repeating after a guest meets him alone. Everyone in the lobby needs this fix.
   </patch>
-  <patch number="55" id="rainmeadow.spearmaster-moon" name="Moon's mark and message for Spearmaster" revision="1" scope="shared" beta="true" modules="eb0c17cd-0935-4a35-839d-f843120d01cb">
-    Keeps the mark and Moon's message on Spearmaster's pearl after a guest visits her and the group sleeps. Everyone in the lobby must turn this on.
+  <patch number="55" id="rainmeadow.spearmaster-moon" name="Moon's mark and message for Spearmaster" revision="2" scope="shared" modules="eb0c17cd-0935-4a35-839d-f843120d01cb">
+    Keeps the mark and Moon's message on Spearmaster's pearl after a guest visits her and the group sleeps. Everyone in the lobby needs this fix.
   </patch>
-  <patch number="56" id="rainmeadow.spearmaster-broadcasts" name="Spearmaster broadcasts collected by guests" revision="1" scope="shared" beta="true" modules="eb0c17cd-0935-4a35-839d-f843120d01cb">
-    Keeps broadcasts a guest collects as Spearmaster from showing up as unread after sleep. Everyone in the lobby must turn this on.
+  <patch number="56" id="rainmeadow.spearmaster-broadcasts" name="Spearmaster broadcasts collected by guests" revision="2" scope="shared" modules="eb0c17cd-0935-4a35-839d-f843120d01cb">
+    Keeps broadcasts a guest collects as Spearmaster from showing up as unread after sleep. Everyone in the lobby needs this fix.
   </patch>
-  <patch number="57" id="rainmeadow.watcher-ending-slides" name="Missing Watcher endings" revision="1" scope="shared" beta="true" modules="eb0c17cd-0935-4a35-839d-f843120d01cb">
-    Fixes players missing the Spinning Top, rot or Void Weaver ending when someone else finishes it. Everyone in the lobby must turn this on.
+  <patch number="57" id="rainmeadow.watcher-ending-slides" name="Missing Watcher endings" revision="2" scope="shared" modules="eb0c17cd-0935-4a35-839d-f843120d01cb">
+    Fixes players missing the Spinning Top, rot or Void Weaver ending when someone else finishes it. Everyone in the lobby needs this fix.
   </patch>
-  <patch number="58" id="rainmeadow.watcher-ascension-credits" name="Missing Watcher Ascension credits" revision="1" scope="shared" beta="true" modules="eb0c17cd-0935-4a35-839d-f843120d01cb">
-    Fixes players missing the credits and the win when another Watcher ascends. Everyone in the lobby must turn this on.
+  <patch number="58" id="rainmeadow.watcher-ascension-credits" name="Missing Watcher Ascension credits" revision="2" scope="shared" modules="eb0c17cd-0935-4a35-839d-f843120d01cb">
+    Fixes players missing the credits and the win when another Watcher ascends. Everyone in the lobby needs this fix.
   </patch>
-  <patch number="59" id="rainmeadow.watcher-ending-flags" name="Watcher routes after rejoining" revision="1" scope="shared" beta="true" modules="eb0c17cd-0935-4a35-839d-f843120d01cb">
-    Fixes Watcher routes opening or staying closed based on a guest’s own endings instead of the host’s. The host and guest must both turn this on.
+  <patch number="59" id="rainmeadow.watcher-ending-flags" name="Watcher routes after rejoining" revision="2" scope="shared" modules="eb0c17cd-0935-4a35-839d-f843120d01cb">
+    Fixes Watcher routes opening or staying closed based on a guest’s own endings instead of the host’s. Both the host and guest need this fix.
   </patch>
-  <patch number="60" id="rainmeadow.watcher-final-warp" name="Joining the Watcher’s final warp" revision="1" scope="shared" beta="true" modules="eb0c17cd-0935-4a35-839d-f843120d01cb">
-    Fixes returning guests missing the final warp sequence or the host’s Ascension. The host and guest must both turn this on.
+  <patch number="60" id="rainmeadow.watcher-final-warp" name="Joining the Watcher’s final warp" revision="2" scope="shared" modules="eb0c17cd-0935-4a35-839d-f843120d01cb">
+    Fixes returning guests missing the final warp sequence or the host’s Ascension. Both the host and guest need this fix.
   </patch>
-  <patch number="61" id="rainmeadow.watcher-warp-sequence" revision="1" name="Watcher warp destinations" scope="shared" beta="true" modules="eb0c17cd-0935-4a35-839d-f843120d01cb">
-    Fixes stable warps leading to different destinations for the host and guests. Each player must turn this on.
+  <patch number="61" id="rainmeadow.watcher-warp-sequence" revision="2" name="Watcher warp destinations" scope="shared" modules="eb0c17cd-0935-4a35-839d-f843120d01cb">
+    Fixes stable warps leading to different destinations for the host and guests. Each player needs this fix.
   </patch>
-  <patch number="62" id="rainmeadow.watcher-room-progress" revision="1" name="Watcher discoveries away from the host" scope="shared" beta="true" modules="eb0c17cd-0935-4a35-839d-f843120d01cb">
-    Fixes Watcher discoveries, warp locations and Void Weaver encounters going missing when players split up, sleep or rejoin. Each player must turn this on.
+  <patch number="62" id="rainmeadow.watcher-room-progress" revision="2" name="Watcher discoveries away from the host" scope="shared" modules="eb0c17cd-0935-4a35-839d-f843120d01cb">
+    Fixes Watcher discoveries, warp locations and Void Weaver encounters going missing when players split up, sleep or rejoin. Each player needs this fix.
   </patch>
-  <patch number="63" id="rainmeadow.watcher-prince" revision="1" name="The Prince and the Outer Rim" scope="shared" beta="true" modules="eb0c17cd-0935-4a35-839d-f843120d01cb">
-    Fixes players seeing different Prince encounters or finding the Outer Rim locked after another player unlocked it. Each player must turn this on.
+  <patch number="63" id="rainmeadow.watcher-prince" revision="2" name="The Prince and the Outer Rim" scope="shared" modules="eb0c17cd-0935-4a35-839d-f843120d01cb">
+    Fixes players seeing different Prince encounters or finding the Outer Rim locked after another player unlocked it. Each player needs this fix.
   </patch>
 </patches>

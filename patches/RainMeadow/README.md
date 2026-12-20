@@ -7,8 +7,6 @@ Choose a patch name to read its source. A linked pull request covers the same pr
 Game Hook checks the exact mod build. Each section lists the builds that support those patches.
 Check **Mods → Rain Meadow** in Companion while the game is running to see which patches are active.
 
-Beta patches are off by default. Turn on each fix you want to test in Companion, then restart Rain World.
-
 This pack needs Companion Game Hook 1.4.0 or later. Update Companion and the hook together.
 If a patch shows **Waiting for players**, check who needs it below. Those players must enable the same revision.
 
@@ -16,24 +14,24 @@ If a patch shows **Waiting for players**, check who needs it below. Those player
 
 | # | Patch source | Revision | What it fixes | Related PR |
 | ---: | --- | ---: | --- | --- |
-| 63 | [The Prince and the Outer Rim (Beta)](WatcherPrince.cs) | 1 | Fixes players seeing different Prince encounters or finding the Outer Rim locked after another player unlocked it. Each player must turn this on. |  |
-| 62 | [Watcher discoveries away from the host (Beta)](WatcherRoomProgress.cs) | 1 | Fixes Watcher discoveries, warp locations and Void Weaver encounters going missing when players split up, sleep or rejoin. Each player must turn this on. |  |
-| 61 | [Watcher warp destinations (Beta)](WatcherWarpSequence.cs) | 1 | Fixes stable warps leading to different destinations for the host and guests. Each player must turn this on. |  |
-| 60 | [Joining the Watcher’s final warp (Beta)](WatcherEndingFlags.cs#L24) | 1 | Fixes returning guests missing the final warp sequence or the host’s Ascension. The host and guest must both turn this on. |  |
-| 59 | [Watcher routes after rejoining (Beta)](WatcherEndingFlags.cs#L7) | 1 | Fixes Watcher routes opening or staying closed based on a guest’s own endings instead of the host’s. The host and guest must both turn this on. |  |
-| 58 | [Missing Watcher Ascension credits (Beta)](WatcherFinales.cs#L25) | 1 | Fixes players missing the credits and the win when another Watcher ascends. Everyone in the lobby must turn this on. |  |
-| 57 | [Missing Watcher endings (Beta)](WatcherFinales.cs#L8) | 1 | Fixes players missing the Spinning Top, rot or Void Weaver ending when someone else finishes it. Everyone in the lobby must turn this on. |  |
-| 56 | [Spearmaster broadcasts collected by guests (Beta)](SpearmasterBroadcasts.cs) | 1 | Keeps broadcasts a guest collects as Spearmaster from showing up as unread after sleep. Everyone in the lobby must turn this on. | [#1763](https://github.com/henpemaz/Rain-Meadow/pull/1763) |
-| 55 | [Moon's mark and message for Spearmaster (Beta)](SpearmasterMoon.cs) | 1 | Keeps the mark and Moon's message on Spearmaster's pearl after a guest visits her and the group sleeps. Everyone in the lobby must turn this on. | [#1761](https://github.com/henpemaz/Rain-Meadow/pull/1761) |
-| 54 | [Spearmaster's first meeting with Five Pebbles (Beta)](SpearmasterPebbles.cs) | 1 | Stops Spearmaster's first meeting with Five Pebbles from repeating after a guest meets him alone. Everyone in the lobby must turn this on. | [#1760](https://github.com/henpemaz/Rain-Meadow/pull/1760) |
-| 53 | [Saint ascending Moon or Five Pebbles (Beta)](SaintIterators.cs) | 1 | Keeps the host's save from forgetting that a guest ascended Moon or Five Pebbles as Saint. Everyone in the lobby must turn this on. |  |
-| 52 | [Frogs that stop taking food (Beta)](FrogFeeding.cs) | 1 | Fixes thrown frogs missing meals or staying inedible after three bites when players pass them back and forth. Everyone in the lobby needs to turn this on. | [#1751](https://github.com/henpemaz/Rain-Meadow/pull/1751) |
-| 51 | [Bodies left behind in worm grass (Beta)](WormGrassBurial.cs) | 1 | Fixes a player’s body staying visible to others after worm grass pulls it underground. Both the player and the observer need to turn this on. | [#1750](https://github.com/henpemaz/Rain-Meadow/pull/1750) |
-| 50 | [Mismatched Spearmaster needles (Beta)](NeedleShape.cs) | 1 | Fixes a Spearmaster needle looking different on another player’s screen. Both players need this fix. | [#1764](https://github.com/henpemaz/Rain-Meadow/pull/1764) |
-| 49 | [Rarefaction Cell looks inactive (Beta)](CellActivity.cs) | 1 | Fixes an active Rarefaction Cell losing its glow and gravity effect for players who join late. Both players need this fix. | [#1741](https://github.com/henpemaz/Rain-Meadow/pull/1741) |
-| 48 | [Missing vulture grub beam (Beta)](GrubBeam.cs) | 1 | Fixes a missing beam or a wrong call result when you enter a room while a vulture grub is signalling. Both players need this fix. | [#1739](https://github.com/henpemaz/Rain-Meadow/pull/1739) |
-| 47 | [Extra bites on Hazers (Beta)](Bites.cs#L17) | 1 | Fixes Hazers showing more bites left than they have when you join late. Both players must turn this on. | [#1737](https://github.com/henpemaz/Rain-Meadow/pull/1737) |
-| 46 | [Extra petals on karma flowers (Beta)](Bites.cs#L5) | 1 | Stops a partly used karma flower from looking whole to a player who joins late. Both players must turn this on. | [#1736](https://github.com/henpemaz/Rain-Meadow/pull/1736) |
+| 63 | [The Prince and the Outer Rim](WatcherPrince.cs) | 2 | Fixes players seeing different Prince encounters or finding the Outer Rim locked after another player unlocked it. Each player needs this fix. |  |
+| 62 | [Watcher discoveries away from the host](WatcherRoomProgress.cs) | 2 | Fixes Watcher discoveries, warp locations and Void Weaver encounters going missing when players split up, sleep or rejoin. Each player needs this fix. |  |
+| 61 | [Watcher warp destinations](WatcherWarpSequence.cs) | 2 | Fixes stable warps leading to different destinations for the host and guests. Each player needs this fix. |  |
+| 60 | [Joining the Watcher’s final warp](WatcherEndingFlags.cs#L24) | 2 | Fixes returning guests missing the final warp sequence or the host’s Ascension. Both the host and guest need this fix. |  |
+| 59 | [Watcher routes after rejoining](WatcherEndingFlags.cs#L7) | 2 | Fixes Watcher routes opening or staying closed based on a guest’s own endings instead of the host’s. Both the host and guest need this fix. |  |
+| 58 | [Missing Watcher Ascension credits](WatcherFinales.cs#L25) | 2 | Fixes players missing the credits and the win when another Watcher ascends. Everyone in the lobby needs this fix. |  |
+| 57 | [Missing Watcher endings](WatcherFinales.cs#L8) | 2 | Fixes players missing the Spinning Top, rot or Void Weaver ending when someone else finishes it. Everyone in the lobby needs this fix. |  |
+| 56 | [Spearmaster broadcasts collected by guests](SpearmasterBroadcasts.cs) | 2 | Keeps broadcasts a guest collects as Spearmaster from showing up as unread after sleep. Everyone in the lobby needs this fix. | [#1763](https://github.com/henpemaz/Rain-Meadow/pull/1763) |
+| 55 | [Moon's mark and message for Spearmaster](SpearmasterMoon.cs) | 2 | Keeps the mark and Moon's message on Spearmaster's pearl after a guest visits her and the group sleeps. Everyone in the lobby needs this fix. | [#1761](https://github.com/henpemaz/Rain-Meadow/pull/1761) |
+| 54 | [Spearmaster's first meeting with Five Pebbles](SpearmasterPebbles.cs) | 2 | Stops Spearmaster's first meeting with Five Pebbles from repeating after a guest meets him alone. Everyone in the lobby needs this fix. | [#1760](https://github.com/henpemaz/Rain-Meadow/pull/1760) |
+| 53 | [Saint ascending Moon or Five Pebbles](SaintIterators.cs) | 2 | Keeps the host's save from forgetting that a guest ascended Moon or Five Pebbles as Saint. Everyone in the lobby needs this fix. |  |
+| 52 | [Frogs that stop taking food](FrogFeeding.cs) | 2 | Fixes thrown frogs missing meals or staying inedible after three bites when players pass them back and forth. Everyone in the lobby needs this fix. | [#1751](https://github.com/henpemaz/Rain-Meadow/pull/1751) |
+| 51 | [Bodies left behind in worm grass](WormGrassBurial.cs) | 2 | Fixes a player’s body staying visible to others after worm grass pulls it underground. Both the player and the observer need this fix. | [#1750](https://github.com/henpemaz/Rain-Meadow/pull/1750) |
+| 50 | [Mismatched Spearmaster needles](NeedleShape.cs) | 2 | Fixes a Spearmaster needle looking different on another player’s screen. Both players need this fix. | [#1764](https://github.com/henpemaz/Rain-Meadow/pull/1764) |
+| 49 | [Rarefaction Cell looks inactive](CellActivity.cs) | 2 | Fixes an active Rarefaction Cell losing its glow and gravity effect for players who join late. Both players need this fix. | [#1741](https://github.com/henpemaz/Rain-Meadow/pull/1741) |
+| 48 | [Missing vulture grub beam](GrubBeam.cs) | 2 | Fixes a missing beam or a wrong call result when you enter a room while a vulture grub is signalling. Both players need this fix. | [#1739](https://github.com/henpemaz/Rain-Meadow/pull/1739) |
+| 47 | [Extra bites on Hazers](Bites.cs#L17) | 2 | Fixes Hazers showing more bites left than they have when you join late. Both players need this fix. | [#1737](https://github.com/henpemaz/Rain-Meadow/pull/1737) |
+| 46 | [Extra petals on karma flowers](Bites.cs#L5) | 2 | Stops a partly used karma flower from looking whole to a player who joins late. Both players need this fix. | [#1736](https://github.com/henpemaz/Rain-Meadow/pull/1736) |
 | 44 | [Carried items appearing twice](RoomReattachment.cs#L9) | 1 | Fixes seeing the same item twice when another player carries it into your room. Enable this fix on the game that shows the duplicate. |  |
 | 43 | [Rarefaction Cell missing after sleep](ShelterCell.cs#L7) | 1 | Stops a Rarefaction Cell from returning to Five Pebbles overnight when you left it in a shelter. The host needs this fix. |  |
 | 42 | [Five Pebbles stays powered after a cell is taken](CoreShutdown.cs#L8) | 1 | Fixes the core staying on in your game when another player takes a Rarefaction Cell. Each player who needs to see the shutdown should enable this fix. They can still take their own cell. | [#1805](https://github.com/henpemaz/Rain-Meadow/pull/1805) |
