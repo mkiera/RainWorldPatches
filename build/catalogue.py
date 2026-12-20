@@ -30,7 +30,7 @@ def source_links(folder):
         if {"bin", "obj"}.intersection(relative.parts):
             continue
         for line, text in enumerate(path.read_text(encoding="utf-8-sig").splitlines(), 1):
-            if match := re.search(r":\s*\w*Patch\((\d+)\)", text):
+            if match := re.search(r":\s*\w*Patch\(\s*(\d+)\s*(?=[,)])", text):
                 number = int(match[1])
                 if number in links:
                     raise ValueError(f"{folder}: multiple classes for patch {number}")
@@ -106,6 +106,9 @@ def mod_page(path, all_ids, all_numbers):
              "Check **Mods → " + name + "** in Companion while the game is running to see which patches are active."]
     if beta_count:
         lines.extend(["", "Beta patches are off by default. Turn on each fix you want to test in Companion, then restart Rain World."])
+    if manifest.find("patch[@scope='shared']") is not None:
+        lines.extend(["", "This pack needs Companion Game Hook 1.4.0 or later. Update Companion and the hook together.",
+                      "If a patch shows **Waiting for players**, check who needs it below. Those players must enable the same revision."])
     for labels, rows in groups.items():
         lines.extend(["", "## " + ", ".join(labels), "",
                       "| # | Patch source | Revision | What it fixes | Related PR |",

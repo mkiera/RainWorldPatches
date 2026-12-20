@@ -7,7 +7,7 @@ import subprocess
 import tempfile
 import unittest
 import xml.etree.ElementTree as ET
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import publish as pub
 
@@ -46,6 +46,22 @@ class LocalRelease:
 
 
 MOD = "henpemaz_rainmeadow"
+
+
+class CatalogDownload(unittest.TestCase):
+    def test_cached_catalog_after_publication(self):
+        release = Mock(spec=LocalRelease)
+        current = b"new catalog"
+        asset = dict(name=pub.CATALOG, digest="sha256:" + pub.digest(current))
+        with patch.object(pub.time, "sleep") as delay:
+            def cached(name):
+                return current if sum(c.args[0] for c in delay.call_args_list) >= 60 else b"previous"
+            release.download.side_effect = cached
+            self.assertEqual(current, pub.checked_download(release, asset))
+            release.download.side_effect = None
+            release.download.return_value = b"previous"
+            with self.assertRaisesRegex(ValueError, "differs"):
+                pub.checked_download(release, asset)
 
 
 class Publication(unittest.TestCase):
@@ -105,13 +121,16 @@ class Publication(unittest.TestCase):
     def test_beta_requires_api_four_through_rollback(self):
         with tempfile.TemporaryDirectory(dir=self.root.parent) as tmp:
             project = Path(tmp)
-            shutil.copytree(pub.ROOT / "patches/RainMeadow", project, dirs_exist_ok=True,
-                            ignore=shutil.ignore_patterns("bin", "obj"))
+            source = pub.ROOT / "patches/RainMeadow"
+            for name in ("RWCompanion.Patches.csproj", "MeadowPatch.cs", "MeadowDefinitions.cs", "LanTimeout.cs", "patches.xml"):
+                shutil.copy2(source / name, project)
             manifest = project / "patches.xml"
             tree = ET.parse(manifest)
             for patch_node in tree.findall("patch"):
-                patch_node.attrib.pop("beta", None)
-            tree.find("patch").set("beta", "true")
+                if patch_node.get("number") == "1":
+                    patch_node.set("beta", "true")
+                else:
+                    tree.getroot().remove(patch_node)
             tree.write(manifest, encoding="utf-8")
             pub.build(project)
             dll = Path(pub.run("dotnet", "msbuild", project, "-p:Configuration=Release", "-getProperty:TargetPath"))
@@ -129,6 +148,30 @@ class Publication(unittest.TestCase):
             restored = json.loads(self.prepare("rollback")[4].read_bytes())
             self.assertEqual(4, restored["MinimumLoaderApi"])
             self.assertEqual(pub.definitions(package), pub.definitions(restored))
+
+            # A retired shared fix can leave its abstract base in an otherwise local pack.
+            (project / "SharedBase.cs").write_text(
+                "public abstract class SharedBase : RainWorldCompanion.LiveProtocol.IPeerModPatch {"
+                "public abstract bool HasCompatiblePeers { get; }"
+                "public abstract RainWorldCompanion.LiveProtocol.PatchDefinition Definition { get; }"
+                "public abstract System.IDisposable Apply(System.Reflection.Assembly target); }")
+            pub.build(project)
+            leftover = project / "leftover.rwpack"
+            pub.tool("sign", "/dev/stdin", MOD, "6", leftover, dll, key=self.key)
+            self.assertEqual(5, json.loads(leftover.read_bytes())["MinimumLoaderApi"])
+
+    def test_shared_patches_need_peer_support_through_rollback(self):
+        with self.assertRaises(subprocess.CalledProcessError):
+            pub.tool("sign", "/dev/stdin", MOD, "5", self.root / "bad-api.rwpack", self.dll, "4", key=self.key)
+        update = self.prepare("publish")
+        package = json.loads(update[4].read_bytes())
+        self.assertEqual(5, package["MinimumLoaderApi"])
+        self.assertTrue(any(p["Scope"] == "shared" for p in pub.definitions(package)))
+        pub.promote(*update)
+        pub.promote(*self.prepare("withdraw"))
+        restored = json.loads(self.prepare("rollback")[4].read_bytes())
+        self.assertEqual(5, restored["MinimumLoaderApi"])
+        self.assertEqual(pub.definitions(package), pub.definitions(restored))
 
     def test_beta_promotion_requires_revision_bump(self):
         def pack(**fields):

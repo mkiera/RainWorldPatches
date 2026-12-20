@@ -22,7 +22,7 @@ The submodule pins the Companion loader API and shared save helpers. Change that
 
 1. For Rain Meadow, add a `patch` element to `patches/RainMeadow/patches.xml`. Give the fix a permanent ID and a permanent positive number. Both must be unique across all mods. Check past releases too. Never reuse a retired ID or number. Start at revision 1 and increase the revision when the behavior or supported builds change.
 2. Check the target assembly and module IDs. Each patch uses all listed builds by default. To limit a fix to a subset, set its `modules` attribute to the tested module IDs separated by spaces.
-3. Implement `MeadowPatch` with the same number. Return a handle that removes only your own hooks. Undo partial changes before throwing. Use local scope only for fixes that can run with unpatched peers. The loader skips host, owner and shared scope until it can check peer support.
+3. Implement `MeadowPatch` with the same number. Return a handle that removes only your own hooks. Undo partial changes before throwing. Use local scope only for fixes that can run with unpatched peers. Use shared scope for fixes that need peer support. The loader skips host and owner scopes.
 4. Test each target build, an unsupported build, the mod disabled and removal of the patch. For online mods, test with a peer using the original build.
 
 For another mod, create a separate .NET Framework 4.8 project under `patches` with its own assembly name. Reference `RainWorldCompanion.LiveProtocol` and implement `IModPatch`. Use the target mod’s Remix ID and these items in the project.
@@ -43,9 +43,17 @@ Run `python3 build/catalogue.py` after editing the source or manifest. Commit th
 
 Set `beta="true"` on the individual `patch` element. Companion lists the fix under **Mods** for the target mod. Players turn it on there and restart Rain World. Other beta fixes stay off unless the player selects them too.
 
-The publisher signs the beta flag with the rest of the definition. Packs with any beta fix require loader API 4. Older clients skip that pack, including its stable fixes, and can keep using a compatible earlier pack. Packs with only stable fixes default to API 3.
+The publisher signs the beta flag with the rest of the definition. A pack with a beta fix requires at least loader API 4. Any reference to `IPeerModPatch` requires API 5, included in Game Hook 1.4.0. This includes an unused base class after the last shared fix is removed. Older clients skip the entire pack and can keep using a compatible earlier pack. Packs with only local stable fixes and no peer code default to API 3.
 
 To make a tested fix stable, remove the `beta` attribute and increase its revision. Keep the same ID and number. Publish the mod's pack as usual. Stable fixes are enabled by default.
+
+## Sync a Meadow fix between players
+
+Set `scope="shared"` and derive from `PeerPatch`. Each player advertises one subscription through Meadow’s custom packet API. Peers exchange the numbers and revisions of the shared fixes they enabled. A fix only exchanges game data with peers that enabled the same revision. A new lobby gets a new subscription. Stock clients receive no patch packets.
+
+Use `OwnerPatch` for small snapshots of an object in the same room. It checks the object ID, owner, version and room on receipt. For campaign changes, require `Everyone` when all players need to agree. Check the campaign, session, sender and action before updating a save. Reset any stored state when the lobby changes.
+
+Game Hook reports a shared fix as waiting until its `Ready` check passes. Test with the fix off, on for the host only, on for the guest only and on for both. Check a late join and a disconnect if the fix stores state.
 
 ## Publish an update
 

@@ -11,5 +11,6 @@
     <Compile Include="$(CompanionRoot)/tests/RainWorldCompanion.Core.Tests/TestSupport/TempDirectory.cs" Link="TempDirectory.cs" />
     <Compile Include="../patches/RainMeadow/OnlineSlotWriter.cs" />
     <Compile Include="../patches/RainMeadow/PendingEnding.cs" />
+    <Compile Include="../patches/RainMeadow/PeerConnection.cs" />
   </ItemGroup>
 </Project>

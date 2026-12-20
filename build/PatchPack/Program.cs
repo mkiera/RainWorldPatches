@@ -67,7 +67,7 @@ try
                   sign <private.pem> <modId> <revision> <output.rwpack> <assembly.dll> [minimumLoaderApi]
                   withdraw <private.pem> <modId> <revision> <output.rwpack>
                   verify <public.json> <catalog.rwcatalog | pack.rwpack>
-                Signing defaults to loader API 3 for stable packs or 4 if any fix is in beta.
+                Signing defaults to loader API 3 for stable packs, 4 for beta fixes and 5 for shared fixes.
                 Existing files are never overwritten.
                 """);
             return args is ["--help"] ? 0 : 2;
@@ -135,8 +135,7 @@ static byte[] Sign(RSA key, string modId, int revision, string path, int? api)
 {
     var assembly = ReadLimited(path, PatchPackStore.MaximumAssemblyBytes);
     var target = ModId(modId);
-    var definitions = ReadAssembly(assembly, target);
-    var minimum = definitions.Any(d => d.Beta) ? 4 : 3;
+    var (definitions, minimum) = ReadAssembly(assembly, target);
     if (api < minimum) throw new ArgumentException($"This pack requires loader API {minimum} or later.");
     return PatchPackStore.CreatePackage(assembly, revision, api ?? minimum, key, target, definitions);
 }
@@ -253,7 +252,9 @@ static VerifiedPatchPack Inspect(byte[] package, RSAParameters key)
         Console.WriteLine($"Verified withdrawal of {pack.ModId} at revision {pack.Revision}");
         return pack;
     }
-    var definitions = ReadAssembly(pack.AssemblyBytes, pack.ModId);
+    var (definitions, minimum) = ReadAssembly(pack.AssemblyBytes, pack.ModId);
+    if (pack.MinimumLoaderApi < minimum)
+        throw new InvalidDataException($"This pack requires loader API {minimum} or later.");
     if (definitions.Length != pack.Definitions.Length || definitions.Where((d, i) => !d.Matches(pack.Definitions[i])).Any())
         throw new InvalidDataException($"Signed patch definitions do not match the assembly for {pack.ModId}.");
     Console.WriteLine($"Verified {pack.ModId} revision {pack.Revision}, minimum loader API {pack.MinimumLoaderApi}");
@@ -263,7 +264,7 @@ static VerifiedPatchPack Inspect(byte[] package, RSAParameters key)
     return pack;
 }
 
-static PatchDefinition[] ReadAssembly(byte[] assembly, string target)
+static (PatchDefinition[] Definitions, int MinimumApi) ReadAssembly(byte[] assembly, string target)
 {
     // The publisher reads the embedded manifest without executing patch code.
     using var image = new PEReader(new MemoryStream(assembly, writable: false));
@@ -300,7 +301,12 @@ static PatchDefinition[] ReadAssembly(byte[] assembly, string target)
     var definitions = PatchManifest.Read(stream, modId);
     if (definitions.Length != count)
         throw new InvalidDataException($"Found {definitions.Length} definitions for {count} concrete patch types.");
-    return definitions;
+    // GetTypes resolves the peer interface even if only an unused abstract base still implements it.
+    bool needsPeers = metadata.TypeReferences.Select(metadata.GetTypeReference).Any(t =>
+        metadata.GetString(t.Name) == nameof(IPeerModPatch) && metadata.GetString(t.Namespace) == typeof(IPeerModPatch).Namespace);
+    if (!needsPeers && definitions.Any(d => d.Scope == "shared"))
+        throw new InvalidDataException("Shared patches must implement IPeerModPatch.");
+    return (definitions, needsPeers ? 5 : definitions.Any(d => d.Beta) ? 4 : 3);
 }
 
 static bool ImplementsPatch(MetadataReader metadata, TypeDefinitionHandle handle)
@@ -315,7 +321,7 @@ static bool ImplementsPatch(MetadataReader metadata, TypeDefinitionHandle handle
             var contract = metadata.GetInterfaceImplementation(implementation).Interface;
             if (contract.Kind != HandleKind.TypeReference) continue;
             var reference = metadata.GetTypeReference((TypeReferenceHandle)contract);
-            if (metadata.GetString(reference.Name) != nameof(IModPatch)
+            if (metadata.GetString(reference.Name) is not (nameof(IModPatch) or nameof(IPeerModPatch))
                 || metadata.GetString(reference.Namespace) != typeof(IModPatch).Namespace
                 || reference.ResolutionScope.Kind != HandleKind.AssemblyReference) continue;
             var library = metadata.GetAssemblyReference((AssemblyReferenceHandle)reference.ResolutionScope);

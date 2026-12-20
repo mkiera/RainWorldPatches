@@ -73,6 +73,60 @@
     },
     "rainmeadow.room-reattachment": {
       "multiplayer": "Enable this fix on the game that shows the duplicate."
+    },
+    "rainmeadow.flower-bites": {
+      "upstream": "https://github.com/henpemaz/Rain-Meadow/pull/1736"
+    },
+    "rainmeadow.hazer-bites": {
+      "upstream": "https://github.com/henpemaz/Rain-Meadow/pull/1737"
+    },
+    "rainmeadow.grub-beam": {
+      "source": "GrubBeam.cs",
+      "upstream": "https://github.com/henpemaz/Rain-Meadow/pull/1739"
+    },
+    "rainmeadow.cell-activity": {
+      "source": "CellActivity.cs",
+      "upstream": "https://github.com/henpemaz/Rain-Meadow/pull/1741"
+    },
+    "rainmeadow.needle-shape": {
+      "source": "NeedleShape.cs",
+      "upstream": "https://github.com/henpemaz/Rain-Meadow/pull/1764"
+    },
+    "rainmeadow.worm-grass-burial": {
+      "source": "WormGrassBurial.cs",
+      "upstream": "https://github.com/henpemaz/Rain-Meadow/pull/1750"
+    },
+    "rainmeadow.frog-feeding": {
+      "source": "FrogFeeding.cs",
+      "upstream": "https://github.com/henpemaz/Rain-Meadow/pull/1751"
+    },
+    "rainmeadow.saint-iterators": {
+      "source": "SaintIterators.cs"
+    },
+    "rainmeadow.spearmaster-pebbles": {
+      "source": "SpearmasterPebbles.cs",
+      "upstream": "https://github.com/henpemaz/Rain-Meadow/pull/1760"
+    },
+    "rainmeadow.spearmaster-moon": {
+      "source": "SpearmasterMoon.cs",
+      "upstream": "https://github.com/henpemaz/Rain-Meadow/pull/1761"
+    },
+    "rainmeadow.spearmaster-broadcasts": {
+      "source": "SpearmasterBroadcasts.cs",
+      "upstream": "https://github.com/henpemaz/Rain-Meadow/pull/1763"
+    },
+    "rainmeadow.watcher-ending-slides": {},
+    "rainmeadow.watcher-ascension-credits": {},
+    "rainmeadow.watcher-ending-flags": {},
+    "rainmeadow.watcher-final-warp": {},
+    "rainmeadow.watcher-warp-sequence": {
+      "source": "WatcherWarpSequence.cs"
+    },
+    "rainmeadow.watcher-room-progress": {
+      "source": "WatcherRoomProgress.cs"
+    },
+    "rainmeadow.watcher-prince": {
+      "source": "WatcherPrince.cs"
     }
   }
 }

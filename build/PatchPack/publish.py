@@ -94,14 +94,16 @@ class Release:
 
 def checked_download(release, asset):
     name = asset["name"]
-    for delay in (0, 1, 3, 6):
+    # GitHub can serve the previous catalog for a minute after the asset is renamed.
+    delays = (0, 1, 3, 6, 10, 20, 30) if name == CATALOG else (0, 1, 3, 6)
+    for attempt, delay in enumerate(delays):
         time.sleep(delay)
         try:
             data = release.download(name)
             if asset["digest"] == "sha256:" + digest(data):
                 return data
         except OSError:
-            if delay == 6:
+            if attempt == len(delays) - 1:
                 raise
     raise ValueError(f"Public download differs from GitHub asset {name}.")
 
