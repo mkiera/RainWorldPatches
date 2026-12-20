@@ -14,6 +14,8 @@ If a patch shows **Waiting for players**, check who needs it below. Those player
 
 | # | Patch source | Revision | What it fixes | Related PR |
 | ---: | --- | ---: | --- | --- |
+| 65 | [White screen when rejoining Story](StaleStoryMenu.cs#L7) | 1 | Returns you to the main menu instead of leaving a white screen if the lobby closes while the Story menu is opening. The player joining needs this fix. |  |
+| 64 | [Players left behind at a region gate](StaleShortcutRoom.cs#L6) | 1 | Fixes players getting stuck on opposite sides of a gate when a creature leaves a shortcut in the previous region. The player receiving the late message needs this fix. |  |
 | 63 | [The Prince and the Outer Rim](WatcherPrince.cs) | 2 | Fixes players seeing different Prince encounters or finding the Outer Rim locked after another player unlocked it. Each player needs this fix. |  |
 | 62 | [Watcher discoveries away from the host](WatcherRoomProgress.cs) | 2 | Fixes Watcher discoveries, warp locations and Void Weaver encounters going missing when players split up, sleep or rejoin. Each player needs this fix. |  |
 | 61 | [Watcher warp destinations](WatcherWarpSequence.cs) | 2 | Fixes stable warps leading to different destinations for the host and guests. Each player needs this fix. |  |

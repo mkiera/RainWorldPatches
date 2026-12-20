@@ -189,4 +189,10 @@
   <patch number="63" id="rainmeadow.watcher-prince" revision="2" name="The Prince and the Outer Rim" scope="shared" modules="eb0c17cd-0935-4a35-839d-f843120d01cb">
     Fixes players seeing different Prince encounters or finding the Outer Rim locked after another player unlocked it. Each player needs this fix.
   </patch>
+  <patch number="64" id="rainmeadow.stale-shortcut-room" revision="1" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Players left behind at a region gate">
+    Fixes players getting stuck on opposite sides of a gate when a creature leaves a shortcut in the previous region. The player receiving the late message needs this fix.
+  </patch>
+  <patch number="65" id="rainmeadow.stale-story-menu" revision="1" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="White screen when rejoining Story">
+    Returns you to the main menu instead of leaving a white screen if the lobby closes while the Story menu is opening. The player joining needs this fix.
+  </patch>
 </patches>
