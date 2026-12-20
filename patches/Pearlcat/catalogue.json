@@ -1,0 +1,9 @@
+{
+  "name": "Pearlcat",
+  "patches": {
+    "pearlcat.meadow-name-tag": {
+      "source": "MeadowNameTag.cs",
+      "upstream": "https://github.com/rorycondict/pearlcat/pull/50"
+    }
+  }
+}

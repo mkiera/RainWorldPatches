@@ -123,7 +123,10 @@ def read_feed(release, assets, folder):
 
 
 def definitions(pack):
-    return json.loads(base64.b64decode(pack["Definitions"], validate=True))
+    patches = json.loads(base64.b64decode(pack["Definitions"], validate=True))
+    for patch in patches:
+        patch.setdefault("Beta", False)
+    return patches
 
 
 def archives(assets):

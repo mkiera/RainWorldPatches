@@ -1,0 +1,6 @@
+<patches assembly="Pearlcat">
+  <module id="7f8d9a9d-d301-4a7d-a94b-7ef5db5373c0" /> <!-- Workshop 1.5.2 -->
+  <patch number="45" id="pearlcat.meadow-name-tag" beta="true" revision="1" name="Pearlcat online loading freeze">
+    Fixes the loading freeze with Rain Meadow 1.17.1 and 1.17.2 and keeps names above active pearls. Each player using Pearlcat needs this fix.
+  </patch>
+</patches>

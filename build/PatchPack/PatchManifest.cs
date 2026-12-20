@@ -30,7 +30,7 @@ internal static class PatchManifest
         foreach (var patch in root.Elements("patch"))
         {
             foreach (var attribute in patch.Attributes())
-                if (attribute.Name.ToString() is not ("id" or "number" or "revision" or "name" or "scope" or "modules"))
+                if (attribute.Name.ToString() is not ("id" or "number" or "revision" or "name" or "scope" or "modules" or "beta"))
                     throw new InvalidDataException($"Unknown patch attribute {attribute.Name}.");
             var definition = new PatchDefinition
             {
@@ -44,6 +44,7 @@ internal static class PatchManifest
                 Name = Required(patch, "name"),
                 Description = patch.Value.Trim()
             };
+            if ((bool?)patch.Attribute("beta") == true) MarkBeta(definition);
             if (!definition.IsValid() || patch.HasElements || definition.Number < 1 || !numbers.Add(definition.Number))
                 throw new InvalidDataException($"Invalid patch or duplicate number for {definition.Id}.");
             if (definition.ModuleIds.Except(modules, StringComparer.OrdinalIgnoreCase).Any())
@@ -52,6 +53,10 @@ internal static class PatchManifest
         }
         return definitions.ToArray();
     }
+
+    // API 3 can load stable packs only if their reader never resolves the new setter.
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+    private static void MarkBeta(PatchDefinition definition) => definition.Beta = true;
 
     private static string Required(XElement element, string attribute) =>
         (string?)element.Attribute(attribute) ?? throw new InvalidDataException($"Missing {attribute} on {element.Name}.");

@@ -39,6 +39,14 @@ Read the definitions once with `PatchManifest.Read(typeof(MyPatch).Assembly)`. T
 
 Run `python3 build/catalogue.py` after editing the source or manifest. Commit the generated READMEs with the fix. Use the optional `catalogue.json` beside the manifest for upstream PR links, multiplayer notes and retired fixes.
 
+## Offer a fix for testing
+
+Set `beta="true"` on the individual `patch` element. Companion lists the fix under **Mods** for the target mod. Players turn it on there and restart Rain World. Other beta fixes stay off unless the player selects them too.
+
+The publisher signs the beta flag with the rest of the definition. Packs with any beta fix require loader API 4. Older clients skip that pack, including its stable fixes, and can keep using a compatible earlier pack. Packs with only stable fixes default to API 3.
+
+To make a tested fix stable, remove the `beta` attribute and increase its revision. Keep the same ID and number. Publish the mod's pack as usual. Stable fixes are enabled by default.
+
 ## Publish an update
 
 Run the publisher from a clean Linux checkout after committing the tested fix and pushing its source. Use Python 3.11 or later, the .NET SDK, SOPS and an authenticated GitHub CLI with release access. Set the local Git option `patchpack.signingFile` once to the absolute path of the encrypted SOPS file containing `RWC_PATCH_SIGNING_KEY`. The signer reads the PEM through a pipe.

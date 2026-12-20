@@ -29,7 +29,7 @@ try
         case ["sign", var keyFile, var modId, var revision, var output, var assembly, .. var options] when options.Length <= 1:
         {
             using var key = ReadKey(keyFile);
-            var api = options.Length == 1 ? PositiveNumber(options[0]) : PatchPackInstallation.LoaderApi;
+            int? api = options.Length == 1 ? PositiveNumber(options[0]) : null;
             var package = Sign(key, modId, PositiveNumber(revision), assembly, api);
             Inspect(package, key.ExportParameters(false));
             WriteNew(output, package);
@@ -58,7 +58,7 @@ try
             break;
         }
         default:
-            Console.Error.WriteLine($"""
+            Console.Error.WriteLine("""
                 Run from the repository root with dotnet run --project build/PatchPack --
                   public-key <key.pem> <public.json>
                   prepare <private.pem> <catalogRevision> <newFolder> (--initial | --previous <folder>) <changes...>
@@ -67,7 +67,7 @@ try
                   sign <private.pem> <modId> <revision> <output.rwpack> <assembly.dll> [minimumLoaderApi]
                   withdraw <private.pem> <modId> <revision> <output.rwpack>
                   verify <public.json> <catalog.rwcatalog | pack.rwpack>
-                Signing uses loader API {PatchPackInstallation.LoaderApi} by default.
+                Signing defaults to loader API 3 for stable packs or 4 if any fix is in beta.
                 Existing files are never overwritten.
                 """);
             return args is ["--help"] ? 0 : 2;
@@ -131,12 +131,14 @@ static void WriteNew(string path, byte[] bytes)
     Console.WriteLine($"Created {path} ({bytes.Length} bytes)");
 }
 
-static byte[] Sign(RSA key, string modId, int revision, string path, int api)
+static byte[] Sign(RSA key, string modId, int revision, string path, int? api)
 {
     var assembly = ReadLimited(path, PatchPackStore.MaximumAssemblyBytes);
     var target = ModId(modId);
     var definitions = ReadAssembly(assembly, target);
-    return PatchPackStore.CreatePackage(assembly, revision, api, key, target, definitions);
+    var minimum = definitions.Any(d => d.Beta) ? 4 : 3;
+    if (api < minimum) throw new ArgumentException($"This pack requires loader API {minimum} or later.");
+    return PatchPackStore.CreatePackage(assembly, revision, api ?? minimum, key, target, definitions);
 }
 
 static void Prepare(RSA key, int revision, string folder, string[] changes)
@@ -178,7 +180,7 @@ static void Prepare(RSA key, int revision, string folder, string[] changes)
             else if (action == "--pack" && i < changes.Length)
             {
                 var assembly = changes[i++];
-                int api = PatchPackInstallation.LoaderApi;
+                int? api = null;
                 if (i + 1 < changes.Length && changes[i] == "--api")
                 {
                     api = PositiveNumber(changes[i + 1]);

@@ -1,9 +1,12 @@
+import base64
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import tempfile
 import unittest
+import xml.etree.ElementTree as ET
 from unittest.mock import patch
 
 import publish as pub
@@ -98,6 +101,46 @@ class Publication(unittest.TestCase):
         self.assertEqual((3, 6, ""), self.current())
         pub.promote(*self.prepare("rollback"))
         self.assertEqual((4, 7, dll), self.current())
+
+    def test_beta_requires_api_four_through_rollback(self):
+        with tempfile.TemporaryDirectory(dir=self.root.parent) as tmp:
+            project = Path(tmp)
+            shutil.copytree(pub.ROOT / "patches/RainMeadow", project, dirs_exist_ok=True,
+                            ignore=shutil.ignore_patterns("bin", "obj"))
+            manifest = project / "patches.xml"
+            tree = ET.parse(manifest)
+            for patch_node in tree.findall("patch"):
+                patch_node.attrib.pop("beta", None)
+            tree.find("patch").set("beta", "true")
+            tree.write(manifest, encoding="utf-8")
+            pub.build(project)
+            dll = Path(pub.run("dotnet", "msbuild", project, "-p:Configuration=Release", "-getProperty:TargetPath"))
+            with self.assertRaises(subprocess.CalledProcessError):
+                pub.tool("sign", "/dev/stdin", MOD, "5", project / "bad.rwpack", dll, "3", key=self.key)
+            with patch.object(pub, "assembly_for", return_value=dll):
+                update = self.prepare("publish")
+                package = json.loads(update[4].read_bytes())
+                self.assertEqual(4, package["MinimumLoaderApi"])
+                self.assertEqual(1, sum(p["Beta"] for p in pub.definitions(package)))
+                pub.promote(*update)
+            withdrawal = self.prepare("withdraw")
+            self.assertEqual(3, json.loads(withdrawal[4].read_bytes())["MinimumLoaderApi"])
+            pub.promote(*withdrawal)
+            restored = json.loads(self.prepare("rollback")[4].read_bytes())
+            self.assertEqual(4, restored["MinimumLoaderApi"])
+            self.assertEqual(pub.definitions(package), pub.definitions(restored))
+
+    def test_beta_promotion_requires_revision_bump(self):
+        def pack(**fields):
+            data = json.dumps([dict(Number=1, Id="example", **fields)]).encode()
+            return {"Definitions": base64.b64encode(data)}
+
+        stable = pack(Revision=1, Beta=False)
+        beta = pack(Revision=1, Beta=True)
+        self.assertFalse(pub.validate_update(pack(Revision=1), stable))
+        with self.assertRaisesRegex(ValueError, "Increase the revision"):
+            pub.validate_update(beta, stable)
+        self.assertTrue(pub.validate_update(beta, pack(Revision=2, Beta=False)))
 
     def test_mirror_retry_and_divergence(self):
         mirror = LocalRelease(self.initial)

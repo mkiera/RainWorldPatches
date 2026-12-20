@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <RestoreAdditionalProjectSources>https://nuget.bepinex.dev/v3/index.json</RestoreAdditionalProjectSources>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(CompanionRoot)\src\RWCompanion.Mod\GameAccess.cs" Link="GameAccess.cs" />
+    <Compile Include="..\..\build\PatchPack\PatchManifest.cs" Link="PatchManifest.cs" />
+    <EmbeddedResource Include="patches.xml" LogicalName="patches.xml" />
+    <AssemblyMetadata Include="ModId" Value="pearlcat" />
+    <ProjectReference Include="$(CompanionRoot)\src\RainWorldCompanion.LiveProtocol\RainWorldCompanion.LiveProtocol.csproj" />
+    <PackageReference Include="HarmonyX" Version="2.5.5" IncludeAssets="compile" PrivateAssets="all" />
+    <PackageReference Include="UnityEngine.Modules" Version="2020.3.45" IncludeAssets="compile" PrivateAssets="all" />
+  </ItemGroup>
+</Project>

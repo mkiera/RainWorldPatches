@@ -56,6 +56,7 @@ def mod_page(path, all_ids, all_numbers):
     links = source_links(folder)
     groups = {}
     active = set()
+    beta_count = 0
     used = {int(item["number"]) for item in retired.values()}
     if len(used) != len(retired):
         raise ValueError(f"{path}: duplicate retired number")
@@ -80,7 +81,13 @@ def mod_page(path, all_ids, all_numbers):
         if not target or target - builds.keys():
             raise ValueError(f"{path}: missing or unknown build for {key}")
         labels = tuple(label for build, label in builds.items() if build in target)
+        beta = attrs.get("beta", "false").strip()
+        if beta not in ("true", "false", "0", "1"):
+            raise ValueError(f"{path}: invalid beta value for {key}")
         title = cell(attrs["name"])
+        if beta in ("true", "1"):
+            title += " (Beta)"
+            beta_count += 1
         description = cell(" ".join([patch.text or "", info.get("multiplayer", "")]))
         groups.setdefault(labels, []).append(
             f"| {number} | [{title}]({link}) | {attrs['revision']} | {description} | {upstream(info)} |")
@@ -97,6 +104,8 @@ def mod_page(path, all_ids, all_numbers):
              "and may use a different approach. Check the pull request for its current status.", "",
              "Game Hook checks the exact mod build. Each section lists the builds that support those patches.",
              "Check **Mods → " + name + "** in Companion while the game is running to see which patches are active."]
+    if beta_count:
+        lines.extend(["", "Beta patches are off by default. Turn on each fix you want to test in Companion, then restart Rain World."])
     for labels, rows in groups.items():
         lines.extend(["", "## " + ", ".join(labels), "",
                       "| # | Patch source | Revision | What it fixes | Related PR |",
@@ -107,7 +116,7 @@ def mod_page(path, all_ids, all_numbers):
         for item in sorted(retired.values(), key=lambda p: int(p["number"])):
             lines.append(f"| {int(item['number'])} | {cell(item['name'])} | {cell(item['version'])} | {upstream(item)} |")
     location = quote(folder.relative_to(ROOT).as_posix())
-    row = f"| [{name}]({location}/README.md) | {len(active)} | {len(retired)} | {', '.join(builds.values())} |"
+    row = f"| [{name}]({location}/README.md) | {len(active) - beta_count} | {beta_count} | {len(retired)} | {', '.join(builds.values())} |"
     return row, "\n".join(lines) + "\n"
 
 
@@ -129,8 +138,8 @@ Companion Game Hook applies them when the game starts. Your Workshop files stay 
 
 Choose a mod to see what each patch fixes, who needs it in multiplayer and the related upstream pull requests.
 
-| Mod | Current patches | Retired | Supported builds |
-| --- | ---: | ---: | --- |
+| Mod | Stable | Beta | Retired | Supported builds |
+| --- | ---: | ---: | ---: | --- |
 {chr(10).join(rows)}
 
 ## Check your game
@@ -139,7 +148,7 @@ The table describes the source in this repository. The [signed release]({FEED}) 
 Each mod has its own pack. Companion can update a pack independently of the app and Game Hook.
 
 With the game running, open **Mods** in Companion and select a mod to see its active patches.
-Turn individual fixes on or off there, then restart Rain World to apply the change.
+Stable fixes are on by default. Turn on each beta fix you want to test, then restart Rain World.
 
 ## Build and maintain patches
 
