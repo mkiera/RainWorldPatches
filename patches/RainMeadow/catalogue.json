@@ -1,0 +1,78 @@
+{
+  "patches": {
+    "rainmeadow.lan-timeout": {
+      "upstream": "https://github.com/henpemaz/Rain-Meadow/pull/1732"
+    },
+    "rainmeadow.interrupted-save": {
+      "upstream": "https://github.com/henpemaz/Rain-Meadow/pull/1743"
+    },
+    "rainmeadow.host-disconnect": {
+      "upstream": "https://github.com/henpemaz/Rain-Meadow/pull/1807"
+    },
+    "rainmeadow.lobby-exit": {
+      "upstream": "https://github.com/henpemaz/Rain-Meadow/pull/1730"
+    },
+    "rainmeadow.pipe-rider": {
+      "upstream": "https://github.com/henpemaz/Rain-Meadow/pull/1783"
+    },
+    "rainmeadow.pomegranate": {
+      "upstream": "https://github.com/henpemaz/Rain-Meadow/pull/1748"
+    },
+    "rainmeadow.needle-fade": {
+      "upstream": "https://github.com/henpemaz/Rain-Meadow/pull/1764"
+    },
+    "rainmeadow.frog-attachment": {
+      "upstream": "https://github.com/henpemaz/Rain-Meadow/pull/1751"
+    },
+    "rainmeadow.frog-drain": {
+      "upstream": "https://github.com/henpemaz/Rain-Meadow/pull/1751"
+    },
+    "rainmeadow.missing-capes": {
+      "upstream": "https://github.com/henpemaz/Rain-Meadow/pull/1806"
+    },
+    "rainmeadow.gate-retreat": {
+      "upstream": "https://github.com/henpemaz/Rain-Meadow/pull/1740"
+    },
+    "rainmeadow.lizard-hit": {
+      "upstream": "https://github.com/henpemaz/Rain-Meadow/pull/1744"
+    },
+    "rainmeadow.box-worm-larva": {
+      "upstream": "https://github.com/henpemaz/Rain-Meadow/pull/1749",
+      "multiplayer": "The player who controls the larva needs this fix."
+    },
+    "rainmeadow.room-popcorn": {
+      "upstream": "https://github.com/henpemaz/Rain-Meadow/pull/1754"
+    },
+    "rainmeadow.saint-rubicon": {
+      "upstream": "https://github.com/henpemaz/Rain-Meadow/pull/1753"
+    },
+    "rainmeadow.gourmand-ending": {
+      "upstream": "https://github.com/henpemaz/Rain-Meadow/pull/1801"
+    },
+    "rainmeadow.artificer-ending": {
+      "upstream": "https://github.com/henpemaz/Rain-Meadow/pull/1802"
+    },
+    "rainmeadow.rivulet-ending": {
+      "upstream": "https://github.com/henpemaz/Rain-Meadow/pull/1803"
+    },
+    "rainmeadow.saint-ending": {
+      "upstream": "https://github.com/henpemaz/Rain-Meadow/pull/1804"
+    },
+    "rainmeadow.spearmaster-ending": {
+      "upstream": "https://github.com/henpemaz/Rain-Meadow/pull/1762"
+    },
+    "rainmeadow.remix-handoff": {
+      "upstream": "https://github.com/henpemaz/Rain-Meadow/pull/1745"
+    },
+    "rainmeadow.carried-shelter-item": {
+      "multiplayer": "With Sync Save off, the guest needs the fix to keep carrying the item. With only the host patched, the guest can pick it up from the floor."
+    },
+    "rainmeadow.core-shutdown": {
+      "upstream": "https://github.com/henpemaz/Rain-Meadow/pull/1805",
+      "multiplayer": "Each player who needs to see the shutdown should enable this fix. They can still take their own cell."
+    },
+    "rainmeadow.room-reattachment": {
+      "multiplayer": "Enable this fix on the game that shows the duplicate."
+    }
+  }
+}

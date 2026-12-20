@@ -1,0 +1,8 @@
+<Project>
+  <PropertyGroup>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <CompanionRoot>$(MSBuildThisFileDirectory)vendor/Companion</CompanionRoot>
+  </PropertyGroup>
+</Project>

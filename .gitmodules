@@ -1,0 +1,3 @@
+[submodule "vendor/Companion"]
+	path = vendor/Companion
+	url = https://github.com/mkiera/RainWorldCompanion.git

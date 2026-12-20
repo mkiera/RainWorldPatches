@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(CompanionRoot)\src\RWCompanion.Mod\GameAccess.cs" Link="GameAccess.cs" />
+    <Compile Include="$(CompanionRoot)\src\RWCompanion.Mod\LocalSaveProtection.cs" Link="LocalSaveProtection.cs" />
+    <Compile Include="$(CompanionRoot)\src\RainWorldCompanion.Core\Saves\SaveReferencePair.cs" Link="SaveReferencePair.cs" />
+    <Compile Include="..\..\build\PatchPack\PatchManifest.cs" Link="PatchManifest.cs" />
+    <EmbeddedResource Include="patches.xml" LogicalName="patches.xml" />
+    <AssemblyMetadata Include="ModId" Value="henpemaz_rainmeadow" />
+    <ProjectReference Include="$(CompanionRoot)\src\RainWorldCompanion.LiveProtocol\RainWorldCompanion.LiveProtocol.csproj" />
+    <PackageReference Include="HarmonyX" Version="2.5.5" IncludeAssets="compile" PrivateAssets="all" />
+  </ItemGroup>
+</Project>
