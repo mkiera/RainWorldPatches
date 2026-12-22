@@ -14,6 +14,8 @@ If a patch shows **Waiting for players**, check who needs it below. Those player
 
 | # | Patch source | Revision | What it fixes | Related PR |
 | ---: | --- | ---: | --- | --- |
+| 75 | [Tamed lizards that switch to your friend](TamedFriends.cs#L9) | 1 | Fixes a tamed lizard taking another player for the one who tamed it once their game controls the lizard. Each player needs this fix. With one player patched, that player’s game shows the right friend and the lizard remembers its tamer when it is back with them. |  |
+| 74 | [Creatures lost in their dens](DenCreatures.cs#L9) | 1 | Fixes creatures that go into their den in a shared room and then never come out or no longer exist in the next cycle. The host needs this fix. Creatures already missing from your save do not come back. With only the host patched, a guest’s creature in the host’s room stays in its den until the next cycle. |  |
 | 73 | [Void sea ending for everyone](VoidSeaEnding.cs#L8) | 1 | When one player reaches the light in the void sea, everyone in the game gets the ending and the host’s campaign is saved as finished. The host and each other player need this fix. |  |
 | 72 | [Fruit and other items that never grow back](ItemRegrowth.cs#L7) | 1 | Fixes fruit, karma flowers and other picked items staying gone for the rest of an online campaign. They return after their normal number of cycles, including items already missing from your save. The host needs this fix. |  |
 | 71 | [Sleeping after a starving night](CampaignFoodLimits.cs#L7) | 1 | Fixes players whose slugcat needs a different amount of food than the campaign’s losing food or being unable to sleep after a starving night or a frog’s drain. Each player with a different slugcat needs this fix. |  |

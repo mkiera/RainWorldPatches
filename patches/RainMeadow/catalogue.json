@@ -130,6 +130,12 @@
     },
     "rainmeadow.hunter-last-cycle": {
       "multiplayer": "With only the guest patched, the campaign continues after the guest dies but still ends when the host dies."
+    },
+    "rainmeadow.den-creatures": {
+      "multiplayer": "With only the host patched, a guest’s creature in the host’s room stays in its den until the next cycle."
+    },
+    "rainmeadow.tamed-friends": {
+      "multiplayer": "With one player patched, that player’s game shows the right friend and the lizard remembers its tamer when it is back with them."
     }
   }
 }
