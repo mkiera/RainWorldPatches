@@ -195,4 +195,10 @@
   <patch number="65" id="rainmeadow.stale-story-menu" revision="1" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="White screen when rejoining Story">
     Returns you to the main menu instead of leaving a white screen if the lobby closes while the Story menu is opening. The player joining needs this fix.
   </patch>
+  <patch number="72" id="rainmeadow.item-regrowth" revision="1" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Fruit and other items that never grow back">
+    Fixes fruit, karma flowers and other picked items staying gone for the rest of an online campaign. They return after their normal number of cycles, including items already missing from your save. The host needs this fix.
+  </patch>
+  <patch number="73" id="rainmeadow.void-sea-ending" revision="1" scope="shared" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Void sea ending for everyone">
+    When one player reaches the light in the void sea, everyone in the game gets the ending and the host’s campaign is saved as finished. The host and each other player need this fix.
+  </patch>
 </patches>
