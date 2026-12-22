@@ -241,6 +241,6 @@
     Takes you back to the lobby menu when the host leaves the lobby while you are on the sleep or death screen, where READY no longer did anything. You are then the host and start from your own save. The player who becomes the host needs this fix.
   </patch>
   <patch number="85" id="rainmeadow.mushroom-time" revision="1" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Mushroom slow motion that never ends">
-    Ends a mushroom’s slow motion after its normal time when the host died and the body is gone, for example in a pit. The host needs this fix, or each guest who wants it without the host.
+    Ends a mushroom’s slow motion after its normal time when the host died and the body is gone, for example in a pit. The host needs this fix. If the host does not have it, each guest with this fix is still helped.
   </patch>
 </patches>
