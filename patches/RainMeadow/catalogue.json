@@ -136,6 +136,9 @@
     },
     "rainmeadow.tamed-friends": {
       "multiplayer": "With one player patched, the lizard only takes the wrong friend while the other player’s game controls it."
+    },
+    "rainmeadow.guest-kills": {
+      "multiplayer": "Very small creatures and creatures that die without a slugcat’s attack return in the next cycle."
     }
   }
 }
