@@ -10,6 +10,7 @@ public abstract class StoryEncounterPatch(int number) : PeerPatch(number)
     private Type story = null!, custom = null!, mods = null!;
     protected override bool Ready => Everyone;
     protected virtual string Campaign => "Spear";
+    protected virtual bool NeedsDownpour => true;
     protected abstract bool Valid(string room, int change);
     protected abstract void Record(object game, object save, int change);
 
@@ -36,7 +37,7 @@ public abstract class StoryEncounterPatch(int number) : PeerPatch(number)
         generation = 0;
         cycle = 0;
         var mode = Get(Lobby, "gameMode");
-        if (!Ready || mode?.GetType() != story || Get(mods, "MSC") is not true ||
+        if (!Ready || mode?.GetType() != story || NeedsDownpour && Get(mods, "MSC") is not true ||
             Get(game, "IsStorySession") is not true || Get(Get(game, "manager"), "upcomingProcess") != null ||
             EnumValue(Get(mode, "currentCampaign")) != Campaign || EnumValue(Get(game, "StoryCharacter")) != Campaign ||
             EnumValue(Get(save, "saveStateNumber")) != Campaign || Get(mode, "campaignGeneration") is not uint current ||
