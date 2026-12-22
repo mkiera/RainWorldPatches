@@ -107,13 +107,17 @@ public sealed class LateStoryStart() : MeadowPatch(68)
             lobby = current;
             joining = hosting = false;
         }
-        if (Get(current, "isOwner") is true) SendLateGuestsBack(current, process);
+        if (Get(current, "isOwner") is true) SendLateGuestsBack(current, process != null && !InCycle(manager, process));
         else
         {
             hosting = false;
             if (joining && game.IsInstanceOfType(process)) CheckCycle(manager!, __instance);
         }
     }
+
+    // A host that left waits in its game for the guests to let go of it, and a guest can finish loading in that time.
+    private static bool InCycle(object? manager, object process) =>
+        game.IsInstanceOfType(process) && Get(manager, "upcomingProcess") == null;
 
     private static void CheckCycle(object manager, object mode)
     {
@@ -124,11 +128,11 @@ public sealed class LateStoryStart() : MeadowPatch(68)
         if (!leaving && cycleEnded) Call(manager, "RequestMainProcessSwitch", Call(mode, "MenuProcessId"));
     }
 
-    private static void SendLateGuestsBack(object current, object? process)
+    private static void SendLateGuestsBack(object current, bool hostLeft)
     {
         if (Get(current, "clientSettings") is not IDictionary clients) return;
         // Guests that were in the cycle may finish their own ending after the host left it.
-        bool hostLeft = hosting && process != null && !game.IsInstanceOfType(process);
+        hostLeft &= hosting;
         if (!hosting)
         {
             inGame.Clear();
