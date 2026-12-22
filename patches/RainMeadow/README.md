@@ -14,6 +14,8 @@ If a patch shows **Waiting for players**, check who needs it below. Those player
 
 | # | Patch source | Revision | What it fixes | Related PR |
 | ---: | --- | ---: | --- | --- |
+| 77 | [Empty regions and rooms while watching a friend](SpectatingHost.cs#L7) | 1 | Fixes a new region having no creatures when the host was watching a friend through the player list while going through the gate. Also fixes missing rocks and spears in new rooms you enter while your camera is on a friend. The host needs this fix, and so does each player who watches others. |  |
+| 76 | [Doubled items in a new room](RoomItems.cs#L9) | 1 | Stops fruit, rocks, spears and other items from being placed twice when players enter a new room at the same moment. Each player needs this fix. A player without it can still add a second set. |  |
 | 73 | [Void sea ending for everyone](VoidSeaEnding.cs#L8) | 1 | When one player reaches the light in the void sea, everyone in the game gets the ending and the host’s campaign is saved as finished. The host and each other player need this fix. |  |
 | 72 | [Fruit and other items that never grow back](ItemRegrowth.cs#L7) | 1 | Fixes fruit, karma flowers and other picked items staying gone for the rest of an online campaign. They return after their normal number of cycles, including items already missing from your save. The host needs this fix. |  |
 | 71 | [Sleeping after a starving night](CampaignFoodLimits.cs#L7) | 1 | Fixes players whose slugcat needs a different amount of food than the campaign’s losing food or being unable to sleep after a starving night or a frog’s drain. Each player with a different slugcat needs this fix. |  |
