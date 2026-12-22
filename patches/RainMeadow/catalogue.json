@@ -139,6 +139,9 @@
     },
     "rainmeadow.guest-kills": {
       "multiplayer": "Very small creatures and creatures that die without a slugcat’s attack return in the next cycle."
+    },
+    "rainmeadow.late-arena-player": {
+      "multiplayer": "A stock guest who presses READY in the last moments of the load can still get in uncounted, so guests should have it too."
     }
   }
 }
