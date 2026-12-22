@@ -249,4 +249,10 @@
   <patch number="82" id="rainmeadow.moon-revival" revision="1" scope="shared" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Guests reviving Moon as Hunter">
     Keeps Looks to the Moon alive after the group sleeps when a guest brings her the green neuron in Hunter’s campaign. Both the host and the guest who visits her need this fix.
   </patch>
+  <patch number="80" id="rainmeadow.region-friends" revision="1" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Friends missing after a region gate">
+    Fixes the host staying invisible to you for the rest of the region after everyone goes through a gate. It also keeps creatures and items that change region with a player. Each guest needs this fix.
+  </patch>
+  <patch number="83" id="rainmeadow.gone-objects" revision="1" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Extra traffic after visiting Five Pebbles">
+    Stops your game from sending the host constant updates about pearls and neuron flies that no longer exist after you leave Five Pebbles. Each guest who visits him needs this fix.
+  </patch>
 </patches>
