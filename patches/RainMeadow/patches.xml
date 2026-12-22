@@ -237,4 +237,10 @@
   <patch number="79" id="rainmeadow.pebbles-visit" revision="1" scope="shared" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Guests meeting Five Pebbles alone">
     Keeps the mark, the karma and Hunter’s extra cycles for the whole group when a guest meets Five Pebbles without the host. Both the host and the guest who visits need this fix.
   </patch>
+  <patch number="84" id="rainmeadow.new-host-screen" revision="1" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Stuck on the sleep screen after the host leaves">
+    Takes you back to the lobby menu when the host leaves the lobby while you are on the sleep or death screen, where READY no longer did anything. You are then the host and start from your own save. The player who becomes the host needs this fix.
+  </patch>
+  <patch number="85" id="rainmeadow.mushroom-time" revision="1" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Mushroom slow motion that never ends">
+    Ends a mushroom’s slow motion after its normal time when the host died and the body is gone, for example in a pit. The host needs this fix, or each guest who wants it without the host.
+  </patch>
 </patches>

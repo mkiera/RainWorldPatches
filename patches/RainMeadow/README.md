@@ -14,6 +14,8 @@ If a patch shows **Waiting for players**, check who needs it below. Those player
 
 | # | Patch source | Revision | What it fixes | Related PR |
 | ---: | --- | ---: | --- | --- |
+| 85 | [Mushroom slow motion that never ends](MushroomTime.cs#L7) | 1 | Ends a mushroom’s slow motion after its normal time when the host died and the body is gone, for example in a pit. The host needs this fix, or each guest who wants it without the host. |  |
+| 84 | [Stuck on the sleep screen after the host leaves](NewHostScreen.cs#L7) | 1 | Takes you back to the lobby menu when the host leaves the lobby while you are on the sleep or death screen, where READY no longer did anything. You are then the host and start from your own save. The player who becomes the host needs this fix. |  |
 | 79 | [Guests meeting Five Pebbles alone](PebblesVisit.cs#L7) | 1 | Keeps the mark, the karma and Hunter’s extra cycles for the whole group when a guest meets Five Pebbles without the host. Both the host and the guest who visits need this fix. |  |
 | 78 | [Host dying as the shelter closes](HostDeathAtShelter.cs#L8) | 1 | Stops the cycle from failing for everyone when the host dies while the shelter door closes. The cycle counts if another player is alive in a shelter. The host needs this fix. |  |
 | 77 | [Empty regions and rooms while watching a friend](SpectatingHost.cs#L7) | 1 | Fixes a new region having no creatures when the host was watching a friend through the player list while going through the gate. Also fixes missing rocks and spears in new rooms you enter while your camera is on a friend. The host needs this fix, and so does each player who watches others. |  |
