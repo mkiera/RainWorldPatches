@@ -213,4 +213,10 @@
   <patch number="71" id="rainmeadow.campaign-food-limits" revision="1" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Sleeping after a starving night">
     Fixes players whose slugcat needs a different amount of food than the campaign’s losing food or being unable to sleep after a starving night or a frog’s drain. Each player with a different slugcat needs this fix.
   </patch>
+  <patch number="72" id="rainmeadow.item-regrowth" revision="1" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Fruit and other items that never grow back">
+    Fixes fruit, karma flowers and other picked items staying gone for the rest of an online campaign. They return after their normal number of cycles, including items already missing from your save. The host needs this fix.
+  </patch>
+  <patch number="73" id="rainmeadow.void-sea-ending" revision="1" scope="shared" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Void sea ending for everyone">
+    When one player reaches the light in the void sea, everyone in the game gets the ending and the host’s campaign is saved as finished. The host and each other player need this fix.
+  </patch>
 </patches>
