@@ -82,7 +82,7 @@ public sealed class PebblesVisit() : StoryEncounterPatch(79)
     {
         if (pending is not { } visit) return;
         var game = CurrentGame;
-        if (!IsHost || !ReferenceEquals(Save(game), visit.Save) || Get(Get(game, "manager"), "upcomingProcess") != null)
+        if (!IsHost || !ReferenceEquals(Get(Get(game, "session"), "saveState"), visit.Save) || Get(Get(game, "manager"), "upcomingProcess") != null)
         {
             pending = null;
             return;
