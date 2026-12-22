@@ -14,6 +14,8 @@ If a patch shows **Waiting for players**, check who needs it below. Those player
 
 | # | Patch source | Revision | What it fixes | Related PR |
 | ---: | --- | ---: | --- | --- |
+| 79 | [Guests meeting Five Pebbles alone](PebblesVisit.cs#L7) | 1 | Keeps the mark, the karma and Hunter’s extra cycles for the whole group when a guest meets Five Pebbles without the host. Both the host and the guest who visits need this fix. |  |
+| 78 | [Host dying as the shelter closes](HostDeathAtShelter.cs#L8) | 1 | Stops the cycle from failing for everyone when the host dies while the shelter door closes. The cycle counts if another player is alive in a shelter. The host needs this fix. |  |
 | 73 | [Void sea ending for everyone](VoidSeaEnding.cs#L8) | 1 | When one player reaches the light in the void sea, everyone in the game gets the ending and the host’s campaign is saved as finished. The host and each other player need this fix. |  |
 | 72 | [Fruit and other items that never grow back](ItemRegrowth.cs#L7) | 1 | Fixes fruit, karma flowers and other picked items staying gone for the rest of an online campaign. They return after their normal number of cycles, including items already missing from your save. The host needs this fix. |  |
 | 71 | [Sleeping after a starving night](CampaignFoodLimits.cs#L7) | 1 | Fixes players whose slugcat needs a different amount of food than the campaign’s losing food or being unable to sleep after a starving night or a frog’s drain. Each player with a different slugcat needs this fix. |  |
