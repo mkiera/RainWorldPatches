@@ -237,4 +237,10 @@
   <patch number="79" id="rainmeadow.pebbles-visit" revision="1" scope="shared" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Guests meeting Five Pebbles alone">
     Keeps the mark, the karma and Hunter’s extra cycles for the whole group when a guest meets Five Pebbles without the host. Both the host and the guest who visits need this fix.
   </patch>
+  <patch number="81" id="rainmeadow.guest-kills" revision="1" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Creatures that never return after a guest’s kill">
+    Fixes dens that stay empty for the rest of the campaign after a creature dies in a guest’s room. Creatures killed by a guest now return after some cycles, as when the host kills them. The host needs this fix. Creatures already missing from your save do not come back.
+  </patch>
+  <patch number="82" id="rainmeadow.moon-revival" revision="1" scope="shared" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Guests reviving Moon as Hunter">
+    Keeps Looks to the Moon alive after the group sleeps when a guest brings her the green neuron in Hunter’s campaign. Both the host and the guest who visits her need this fix.
+  </patch>
 </patches>
