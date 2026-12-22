@@ -13,6 +13,7 @@ public sealed class DenCreatures() : MeadowPatch(74)
     private static Func<object, object?> roomOf = null!;
     private static Func<object, IList> entities = null!, creatures = null!, dens = null!;
     private static Func<object, bool> inDen = null!, inNode = null!;
+    private static MethodInfo session = null!;
     private static bool activating;
 
     protected override void Install(Harmony harmony, Assembly target)
@@ -32,6 +33,8 @@ public sealed class DenCreatures() : MeadowPatch(74)
         dens = Getter<IList>(room, "entitiesInDens");
         inDen = Getter<bool>(entity, "InDen");
         inNode = Getter<bool>(entity, "pos", "NodeDefined");
+
+        session = Method(target.GetType("RainMeadow.Extensions", true)!, "GetResource", room);
 
         var enter = AccessTools.DeclaredMethod(target.GetType("RainMeadow.RainMeadow", true)!, "AbstractRoom_MoveEntityToDen");
         if (enter?.GetParameters() is not { Length: 3 } args || args[2].ParameterType != entity)
@@ -83,6 +86,8 @@ public sealed class DenCreatures() : MeadowPatch(74)
             if (roomOf(apo) is not { } room) return;
             Add(entities(room), apo);
             if (creature.IsInstanceOfType(apo)) Add(creatures(room), apo);
+            // Meadow does the same when a creature walks in, so its next owner knows which room to share it in.
+            if (session.Invoke(null, [room]) is { } shared) Call(shared, "ApoEnteringRoom", apo, Get(apo, "pos"));
         }
     }
 
