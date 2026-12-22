@@ -14,6 +14,8 @@ If a patch shows **Waiting for players**, check who needs it below. Those player
 
 | # | Patch source | Revision | What it fixes | Related PR |
 | ---: | --- | ---: | --- | --- |
+| 67 | [Freeze when removed from a Story lobby](RemovedGuestMenu.cs#L7) | 1 | Fixes the lobby menu freezing when the host removes you after switching to another campaign. The player being removed needs this fix. Keep Crash when leaving a Story lobby on too. |  |
+| 66 | [Progress lost after becoming the Story host](NewHostSave.cs#L7) | 1 | Fixes a campaign never saving when the host leaves the Story lobby menu and you become the host. The player who becomes the host needs this fix. |  |
 | 65 | [White screen when rejoining Story](StaleStoryMenu.cs#L7) | 1 | Returns you to the main menu instead of leaving a white screen if the lobby closes while the Story menu is opening. The player joining needs this fix. |  |
 | 64 | [Players left behind at a region gate](StaleShortcutRoom.cs#L6) | 1 | Fixes players getting stuck on opposite sides of a gate when a creature leaves a shortcut in the previous region. The player receiving the late message needs this fix. |  |
 | 63 | [The Prince and the Outer Rim](WatcherPrince.cs) | 2 | Fixes players seeing different Prince encounters or finding the Outer Rim locked after another player unlocked it. Each player needs this fix. |  |

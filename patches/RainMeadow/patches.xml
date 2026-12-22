@@ -195,4 +195,10 @@
   <patch number="65" id="rainmeadow.stale-story-menu" revision="1" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="White screen when rejoining Story">
     Returns you to the main menu instead of leaving a white screen if the lobby closes while the Story menu is opening. The player joining needs this fix.
   </patch>
+  <patch number="66" id="rainmeadow.new-host-save" revision="1" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Progress lost after becoming the Story host">
+    Fixes a campaign never saving when the host leaves the Story lobby menu and you become the host. The player who becomes the host needs this fix.
+  </patch>
+  <patch number="67" id="rainmeadow.removed-guest-menu" revision="1" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Freeze when removed from a Story lobby">
+    Fixes the lobby menu freezing when the host removes you after switching to another campaign. The player being removed needs this fix. Keep Crash when leaving a Story lobby on too.
+  </patch>
 </patches>
