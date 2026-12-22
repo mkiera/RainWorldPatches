@@ -9,8 +9,9 @@ namespace RWCompanion.Patches.RainMeadow;
 public sealed class TamedFriends() : MeadowPatch(75)
 {
     private static Type manager = null!;
-    private static Func<object, object?> sent = null!, received = null!, memory = null!;
-    private static Func<object, IEnumerable> sentList = null!;
+    private static Func<object, object?> shared = null!, memory = null!, session = null!;
+    private static Func<object, IEnumerable> sent = null!;
+    private static Func<object, object> body = null!;
     private static Func<object, IList> relations = null!;
     private static Func<object, int> sentNumber = null!, number = null!, seed = null!, tick = null!;
     private static MethodInfo online = null!, find = null!;
@@ -25,9 +26,11 @@ public sealed class TamedFriends() : MeadowPatch(75)
         var state = target.GetType("RainMeadow.CreatureStateState", true)!;
         var game = Type.GetType("AbstractCreature, Assembly-CSharp", true)!;
         var vanilla = game.Assembly.GetType("SocialMemory", true)!;
-        sent = Getter<object?>(social, "relationshipStates");
-        sentList = Getter<IEnumerable>(social, "relationshipStates", "list");
-        received = Getter<object?>(state, "socialMemory");
+        var creature = target.GetType("RainMeadow.OnlineCreature", true)!;
+        sent = Getter<IEnumerable>(social, "relationshipStates", "list");
+        shared = Getter<object?>(state, "socialMemory");
+        body = Getter<object>(creature, "apo");
+        session = Getter<object?>(game, "world", "game", "session");
         memory = Getter<object?>(game, "state", "socialMemory");
         relations = Getter<IList>(vanilla, "relationShips");
         var relation = vanilla.GetNestedType("Relationship")!;
@@ -41,7 +44,7 @@ public sealed class TamedFriends() : MeadowPatch(75)
             ?? throw new MissingMethodException("RainMeadow.Extensions", "GetOnlineObject");
         var region = game.Assembly.GetType("RegionState", true)!;
 
-        harmony.Patch(AccessTools.DeclaredConstructor(social, [vanilla]) ?? throw new MissingMethodException(social.FullName, ".ctor"),
+        harmony.Patch(AccessTools.DeclaredConstructor(state, [creature]) ?? throw new MissingMethodException(state.FullName, ".ctor"),
             postfix: Hook(nameof(NamePlayers)));
         harmony.Patch(AccessTools.DeclaredMethod(state, "ReadTo", [game]) ?? throw new MissingMethodException(state.FullName, "ReadTo"),
             postfix: Hook(nameof(FindPlayers)));
@@ -86,44 +89,53 @@ public sealed class TamedFriends() : MeadowPatch(75)
     }
 
     // A slugcat travels under its own game's number, which players without this patch already read as themselves.
-    // The unused seed of the ID says whose slugcat it is. The game compares IDs by number only and never saves the seed.
-    private const int Seed = -1000;
+    // The seed of the ID, which the game never compares, says whose slugcat it is. Meadow saves the seed, so it
+    // also holds the cycle: a mark from an earlier one can name someone else.
+    private const int Marked = -1000;
+
+    private static int Mark(int player, int cycle) => Marked - (cycle << 16 | player);
+
+    private static int? Player(int mark, int cycle) => mark <= Marked && Marked - mark >> 16 == cycle ? Marked - mark & 0xffff : null;
+
+    private static int Cycle(object creature) =>
+        Get(Get(session(creature), "saveState"), "cycleNumber") is int cycle ? Math.Max(cycle, 0) % 30000 : 0;
 
     // Players' numbers in their own game. After waking, a creature can arrive before its friend's slugcat does.
     private static bool IsSlugcat(int value) => value is >= 0 and < 4;
 
     private static void NamePlayers(object __instance, object __0)
     {
-        if (sent(__instance) == null) return;
-        foreach (var relation in relations(__0))
-        {
-            if (number(relation) >= 0 || seed(relation) > Seed) continue;
-            var index = Find(Seed - seed(relation), ~number(relation));
-            if (index >= 0) Set(relation, "subjectID", known[index].Id);
-        }
-        foreach (var relation in sentList(__instance))
+        var creature = body(__0);
+        if (shared(__instance) is not { } state || memory(creature) is not { } mind || relations(mind) is not { Count: > 0 } list) return;
+        int cycle = Cycle(creature);
+        foreach (var relation in list)
+            if (number(relation) < 0 && Player(seed(relation), cycle) is { } friend && Find(friend, ~number(relation)) is >= 0 and var arrived)
+                Set(relation, "subjectID", known[arrived].Id);
+        foreach (var relation in sent(state))
         {
             int local = sentNumber(relation), index = Avatars().FindIndex(a => a.Local == local);
             if (index < 0 && local >= 0 && !IsSlugcat(local)) continue;
             var id = Get(relation, "subjectID")!;
             Set(id, "number", index >= 0 ? known[index].Number : local < 0 ? ~local : local);
-            if (index >= 0) Set(id, "altSeed", Seed - known[index].Player);
-            else if (local >= 0 && Me is { } me) Set(id, "altSeed", Seed - me);
+            if (index >= 0) Set(id, "altSeed", Mark(known[index].Player, cycle));
+            else if (local >= 0 && Me is { } me) Set(id, "altSeed", Mark(me, cycle));
         }
     }
 
     private static void FindPlayers(object __instance, object __0)
     {
-        if (received(__instance) == null || memory(__0) is not { } mind || relations(mind) is not { Count: > 0 } list ||
+        if (shared(__instance) == null || memory(__0) is not { } mind || relations(mind) is not { Count: > 0 } list ||
             Owner(__0) is not { } owner) return;
+        int cycle = Cycle(__0);
         foreach (var relation in list)
         {
-            int value = number(relation), tag = seed(relation);
-            if (tag > Seed && IsSlugcat(value)) tag = Seed - owner;
-            var index = Find(tag <= Seed ? Seed - tag : owner, value);
+            int value = number(relation);
+            var player = Player(seed(relation), cycle);
+            var index = Find(player ?? owner, value);
             if (index >= 0) Set(relation, "subjectID", known[index].Id);
             // Someone else's number must not match a slugcat of this game.
-            else if (value >= 0 && (tag <= Seed || known.Exists(a => a.Local == value))) SetId(relation, ~value, tag);
+            else if (player != null || IsSlugcat(value)) SetId(relation, ~value, Mark(player ?? owner, cycle));
+            else if (value >= 0 && known.Exists(a => a.Local == value)) SetId(relation, ~value, -1);
         }
     }
 
