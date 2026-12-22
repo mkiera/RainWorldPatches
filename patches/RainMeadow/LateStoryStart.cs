@@ -82,7 +82,7 @@ public sealed class LateStoryStart() : MeadowPatch(68)
         while (InLobby && Get(overworld, "isAvailable") is true) wait();
         // The switch to the game drops this reference, although the microphone still runs.
         if (Get(__1, "menuMic") == null &&
-            Items(Get(__1, "sideProcesses")).LastOrDefault(side => side.GetType().FullName == "Menu.MenuMicrophone") is { } microphone)
+            Items(Get(__1, "sideProcesses")).LastOrDefault(side => side.GetType().FullName == "MenuMicrophone") is { } microphone)
             Set(__1, "menuMic", microphone);
         __2 = (TId)(InLobby ? Call(Mode!, "MenuProcessId") : Get(typeof(TId), "MainMenu"))!;
     }
