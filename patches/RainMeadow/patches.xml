@@ -195,4 +195,10 @@
   <patch number="65" id="rainmeadow.stale-story-menu" revision="1" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="White screen when rejoining Story">
     Returns you to the main menu instead of leaving a white screen if the lobby closes while the Story menu is opening. The player joining needs this fix.
   </patch>
+  <patch number="70" id="rainmeadow.hunter-last-cycle" revision="1" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Hunter’s last cycle">
+    Stops a Hunter campaign that has run out of cycles from ending for everyone when one player dies. The campaign still ends when nobody is left alive. The host needs this fix.
+  </patch>
+  <patch number="71" id="rainmeadow.campaign-food-limits" revision="1" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Sleeping after a starving night">
+    Fixes players whose slugcat needs a different amount of food than the campaign’s losing food or being unable to sleep after a starving night or a frog’s drain. Each player with a different slugcat needs this fix.
+  </patch>
 </patches>

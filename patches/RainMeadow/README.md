@@ -14,6 +14,8 @@ If a patch shows **Waiting for players**, check who needs it below. Those player
 
 | # | Patch source | Revision | What it fixes | Related PR |
 | ---: | --- | ---: | --- | --- |
+| 71 | [Sleeping after a starving night](CampaignFoodLimits.cs#L7) | 1 | Fixes players whose slugcat needs a different amount of food than the campaign’s losing food or being unable to sleep after a starving night or a frog’s drain. Each player with a different slugcat needs this fix. |  |
+| 70 | [Hunter’s last cycle](HunterLastCycle.cs#L9) | 1 | Stops a Hunter campaign that has run out of cycles from ending for everyone when one player dies. The campaign still ends when nobody is left alive. The host needs this fix. With only the guest patched, the campaign continues after the guest dies but still ends when the host dies. |  |
 | 65 | [White screen when rejoining Story](StaleStoryMenu.cs#L7) | 1 | Returns you to the main menu instead of leaving a white screen if the lobby closes while the Story menu is opening. The player joining needs this fix. |  |
 | 64 | [Players left behind at a region gate](StaleShortcutRoom.cs#L6) | 1 | Fixes players getting stuck on opposite sides of a gate when a creature leaves a shortcut in the previous region. The player receiving the late message needs this fix. |  |
 | 63 | [The Prince and the Outer Rim](WatcherPrince.cs) | 2 | Fixes players seeing different Prince encounters or finding the Outer Rim locked after another player unlocked it. Each player needs this fix. |  |
