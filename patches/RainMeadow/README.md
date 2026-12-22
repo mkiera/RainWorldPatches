@@ -14,6 +14,8 @@ If a patch shows **Waiting for players**, check who needs it below. Those player
 
 | # | Patch source | Revision | What it fixes | Related PR |
 | ---: | --- | ---: | --- | --- |
+| 83 | [Extra traffic after visiting Five Pebbles](GoneObjects.cs#L8) | 1 | Stops your game from sending the host constant updates about pearls and neuron flies that no longer exist after you leave Five Pebbles. Each guest who visits him needs this fix. |  |
+| 80 | [Friends missing after a region gate](RegionFriends.cs#L9) | 1 | Fixes the host staying invisible to you for the rest of the region after everyone goes through a gate. It also keeps creatures and items that change region with a player. Each guest needs this fix. |  |
 | 79 | [Guests meeting Five Pebbles alone](PebblesVisit.cs#L7) | 1 | Keeps the mark, the karma and Hunter’s extra cycles for the whole group when a guest meets Five Pebbles without the host. Both the host and the guest who visits need this fix. |  |
 | 78 | [Host dying as the shelter closes](HostDeathAtShelter.cs#L8) | 1 | Stops the cycle from failing for everyone when the host dies while the shelter door closes. The cycle counts if another player is alive in a shelter. The host needs this fix. |  |
 | 77 | [Empty regions and rooms while watching a friend](SpectatingHost.cs#L7) | 1 | Fixes a new region having no creatures when the host was watching a friend through the player list while going through the gate. Also fixes missing rocks and spears in new rooms you enter while your camera is on a friend. The host needs this fix, and so does each player who watches others. |  |
