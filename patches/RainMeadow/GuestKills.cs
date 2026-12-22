@@ -16,8 +16,9 @@ public sealed class GuestKills() : MeadowPatch(81)
     }
 
     private const string Soon = "respawnCreatures", Later = "waitRespawnCreatures";
-    private static Type manager = null!, story = null!, creature = null!, lineage = null!, rpc = null!;
+    private static Type manager = null!, story = null!, creature = null!, lineage = null!, rpc = null!, world = null!;
     private static Func<object, bool> alive = null!;
+    private static MethodInfo leave = null!;
     private static MeadowMap entities = null!;
     private static ConditionalWeakTable<object, Death> deaths = new();
 
@@ -29,6 +30,8 @@ public sealed class GuestKills() : MeadowPatch(81)
         if (AccessTools.Field(rpc, "currentRPCEvent") == null) throw new MissingFieldException(rpc.FullName, "currentRPCEvent");
         creature = Type.GetType("AbstractCreature, Assembly-CSharp", true)!;
         lineage = creature.Assembly.GetType("World+Lineage", true)!;
+        world = target.GetType("RainMeadow.WorldSession", true)!;
+        leave = Method(target.GetType("RainMeadow.OnlineResource", true)!, "OnEntityLeaveRequest", rpc, target.GetType("RainMeadow.OnlineEntity", true)!);
         entities = new MeadowMap(target, "RainMeadow.OnlinePhysicalObject");
         var critter = Expression.Parameter(typeof(object));
         alive = Expression.Lambda<Func<object, bool>>(Expression.PropertyOrField(
@@ -40,6 +43,8 @@ public sealed class GuestKills() : MeadowPatch(81)
             target.GetType("RainMeadow.OnlinePhysicalObject", true)!, typeof(int)), prefix: Hook(nameof(Killed)));
         harmony.Patch(Method(creature.Assembly.GetType("SaveState", true)!, "AddCreatureToRespawn", creature),
             prefix: Hook(nameof(BeforeList)), postfix: Hook(nameof(AfterList)));
+        harmony.Patch(AccessTools.DeclaredPropertyGetter(rpc, "runDeferred") ?? throw new MissingMethodException(rpc.FullName, "runDeferred"),
+            postfix: Hook(nameof(LeavesLate)));
     }
 
     protected override void Cleanup() => deaths = new();
@@ -80,6 +85,15 @@ public sealed class GuestKills() : MeadowPatch(81)
         Delay(save, critter, death);
     }
 
+    // A creature that falls out of the room dies and leaves at once. Its last state is in the same packet, but Meadow handles requests first.
+    private static void LeavesLate(object __instance, ref bool __result)
+    {
+        if (__result || !Equals(Get(Get(__instance, "handler"), "method"), leave) || !world.IsInstanceOfType(Get(__instance, "target")) ||
+            Items(Get(__instance, "args")).FirstOrDefault() is not { } entity || Get(entity, "apo") is not { } critter ||
+            !creature.IsInstanceOfType(critter) || Get(entity, "isMine") is not false || !alive(critter) || Den(critter) < 0) return;
+        __result = Hosting;
+    }
+
     // The host's copy of a guest's creature can also die by itself, just before the guest's game says so.
     private static void BeforeList(object __instance, out int __state) => __state = Numbers(__instance, Later).Count;
 
@@ -97,8 +111,8 @@ public sealed class GuestKills() : MeadowPatch(81)
         Numbers(save, Soon).Remove(den);
         Numbers(save, Later).Add(den);
         death.List = Later;
-        var world = Get(critter, "world")!;
-        if (Call(world, "GetSpawner", Get(critter, "ID")) is { } spawner && lineage.IsInstanceOfType(spawner)) Call(spawner, "ChanceToProgress", world);
+        var region = Get(critter, "world")!;
+        if (Call(region, "GetSpawner", Get(critter, "ID")) is { } spawner && lineage.IsInstanceOfType(spawner)) Call(spawner, "ChanceToProgress", region);
     }
 
     private static IList Numbers(object save, string list) => (IList)Get(save, list)!;
