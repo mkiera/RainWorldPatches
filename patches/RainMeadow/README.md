@@ -14,6 +14,8 @@ If a patch shows **Waiting for players**, check who needs it below. Those player
 
 | # | Patch source | Revision | What it fixes | Related PR |
 | ---: | --- | ---: | --- | --- |
+| 71 | [Sleeping after a starving night](CampaignFoodLimits.cs#L7) | 1 | Fixes players whose slugcat needs a different amount of food than the campaign’s losing food or being unable to sleep after a starving night or a frog’s drain. Each player with a different slugcat needs this fix. |  |
+| 70 | [Hunter’s last cycle](HunterLastCycle.cs#L9) | 1 | Stops a Hunter campaign that has run out of cycles from ending for everyone when one player dies. The campaign still ends when nobody is left alive. The host needs this fix. With only the guest patched, the campaign continues after the guest dies but still ends when the host dies. |  |
 | 69 | [Moon and Five Pebbles in Rubicon](RubiconIterators.cs#L8) | 1 | Fixes a frozen screen when you follow another Saint to Moon and Five Pebbles in Rubicon or come back to their room. The player who follows or comes back needs this fix. |  |
 | 68 | [Joining as the host’s cycle ends](LateStoryStart.cs#L8) | 1 | Returns a guest to the Story menu instead of freezing or loading into the old cycle when the host leaves or dies while they join. The guest needs this fix. If only the host has it, the guest can still freeze when the host leaves, but the host can always continue after dying. |  |
 | 67 | [Freeze when removed from a Story lobby](RemovedGuestMenu.cs#L7) | 1 | Fixes the lobby menu freezing when the host removes you after switching to another campaign. The player being removed needs this fix. Keep Crash when leaving a Story lobby on too. |  |

@@ -127,6 +127,9 @@
     },
     "rainmeadow.watcher-prince": {
       "source": "WatcherPrince.cs"
+    },
+    "rainmeadow.hunter-last-cycle": {
+      "multiplayer": "With only the guest patched, the campaign continues after the guest dies but still ends when the host dies."
     }
   }
 }

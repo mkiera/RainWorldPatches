@@ -207,4 +207,10 @@
   <patch number="69" id="rainmeadow.rubicon-iterators" revision="1" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Moon and Five Pebbles in Rubicon">
     Fixes a frozen screen when you follow another Saint to Moon and Five Pebbles in Rubicon or come back to their room. The player who follows or comes back needs this fix.
   </patch>
+  <patch number="70" id="rainmeadow.hunter-last-cycle" revision="1" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Hunter’s last cycle">
+    Stops a Hunter campaign that has run out of cycles from ending for everyone when one player dies. The campaign still ends when nobody is left alive. The host needs this fix.
+  </patch>
+  <patch number="71" id="rainmeadow.campaign-food-limits" revision="1" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Sleeping after a starving night">
+    Fixes players whose slugcat needs a different amount of food than the campaign’s losing food or being unable to sleep after a starving night or a frog’s drain. Each player with a different slugcat needs this fix.
+  </patch>
 </patches>
