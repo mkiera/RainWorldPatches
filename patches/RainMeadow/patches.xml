@@ -220,9 +220,9 @@
     When one player reaches the light in the void sea, everyone in the game gets the ending and the host’s campaign is saved as finished. The host and each other player need this fix.
   </patch>
   <patch number="74" id="rainmeadow.den-creatures" revision="1" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Creatures lost in their dens">
-    Fixes creatures that go into their den in a shared room and then never come out or no longer exist in the next cycle. The host needs this fix. Creatures already missing from your save do not come back.
+    Fixes creatures that go into their den in a shared room and then never come out or no longer exist in the next cycle. The host needs this fix. Each guest needs it too, to see creatures that leave their den before the guest enters the room. Creatures already missing from your save do not come back.
   </patch>
   <patch number="75" id="rainmeadow.tamed-friends" revision="1" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Tamed lizards that switch to your friend">
-    Fixes a tamed lizard taking another player for the one who tamed it once their game controls the lizard. Each player needs this fix.
+    Fixes a tamed lizard taking another player for the one who tamed it once that player’s game controls the lizard. Each player needs this fix.
   </patch>
 </patches>

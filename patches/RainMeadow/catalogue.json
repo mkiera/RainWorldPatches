@@ -135,7 +135,7 @@
       "multiplayer": "With only the host patched, a guest’s creature in the host’s room stays in its den until the next cycle."
     },
     "rainmeadow.tamed-friends": {
-      "multiplayer": "With one player patched, that player’s game shows the right friend and the lizard remembers its tamer when it is back with them."
+      "multiplayer": "With one player patched, the lizard only takes the wrong friend while the other player’s game controls it."
     }
   }
 }

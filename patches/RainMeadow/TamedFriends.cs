@@ -89,16 +89,26 @@ public sealed class TamedFriends() : MeadowPatch(75)
     // The unused seed of the ID says whose slugcat it is. The game compares IDs by number only and never saves the seed.
     private const int Seed = -1000;
 
-    private static void NamePlayers(object __instance)
+    // Players' numbers in their own game. After waking, a creature can arrive before its friend's slugcat does.
+    private static bool IsSlugcat(int value) => value is >= 0 and < 4;
+
+    private static void NamePlayers(object __instance, object __0)
     {
         if (sent(__instance) == null) return;
+        foreach (var relation in relations(__0))
+        {
+            if (number(relation) >= 0 || seed(relation) > Seed) continue;
+            var index = Find(Seed - seed(relation), ~number(relation));
+            if (index >= 0) Set(relation, "subjectID", known[index].Id);
+        }
         foreach (var relation in sentList(__instance))
         {
             int local = sentNumber(relation), index = Avatars().FindIndex(a => a.Local == local);
-            if (index < 0 && local >= 0) continue;
+            if (index < 0 && local >= 0 && !IsSlugcat(local)) continue;
             var id = Get(relation, "subjectID")!;
-            Set(id, "number", index < 0 ? ~local : known[index].Number);
+            Set(id, "number", index >= 0 ? known[index].Number : local < 0 ? ~local : local);
             if (index >= 0) Set(id, "altSeed", Seed - known[index].Player);
+            else if (local >= 0 && Me is { } me) Set(id, "altSeed", Seed - me);
         }
     }
 
@@ -106,16 +116,18 @@ public sealed class TamedFriends() : MeadowPatch(75)
     {
         if (received(__instance) == null || memory(__0) is not { } mind || relations(mind) is not { Count: > 0 } list ||
             Owner(__0) is not { } owner) return;
-        var avatars = Avatars();
         foreach (var relation in list)
         {
-            int value = number(relation), tag = seed(relation), player = tag <= Seed ? Seed - tag : owner;
-            var index = avatars.FindIndex(a => a.Player == player && a.Number == value);
-            if (index >= 0) Set(relation, "subjectID", avatars[index].Id);
+            int value = number(relation), tag = seed(relation);
+            if (tag > Seed && IsSlugcat(value)) tag = Seed - owner;
+            var index = Find(tag <= Seed ? Seed - tag : owner, value);
+            if (index >= 0) Set(relation, "subjectID", known[index].Id);
             // Someone else's number must not match a slugcat of this game.
-            else if (value >= 0 && (tag <= Seed || avatars.Exists(a => a.Local == value))) SetNumber(relation, ~value);
+            else if (value >= 0 && (tag <= Seed || known.Exists(a => a.Local == value))) SetId(relation, ~value, tag);
         }
     }
+
+    private static int Find(int player, int value) => Avatars().FindIndex(a => a.Player == player && a.Number == value);
 
     // The save has no player names. A guest's lizard keeps counting as the host's, or it would no longer sleep in the shelter.
     private static void BeforeSave(object __instance)
@@ -134,7 +146,7 @@ public sealed class TamedFriends() : MeadowPatch(75)
                     var other = list.Cast<object>().FirstOrDefault(r => number(r) == avatar.Number);
                     if (other != null && (float)Get(other, "like")! >= (float)Get(friend, "like")!) continue;
                     if (other != null) list.Remove(other);
-                    SetNumber(friend, avatar.Number);
+                    SetId(friend, avatar.Number, -1);
                 }
             }
     }
@@ -143,10 +155,11 @@ public sealed class TamedFriends() : MeadowPatch(75)
     private static int? Owner(object creature) =>
         online.Invoke(null, [creature]) is { } entity && Get(Get(entity, "owner"), "inLobbyId") is ushort id ? id : null;
 
-    private static void SetNumber(object relation, int value)
+    private static void SetId(object relation, int value, int tag)
     {
         var id = Get(relation, "subjectID")!;
         Set(id, "number", value);
+        Set(id, "altSeed", tag);
         Set(relation, "subjectID", id);
     }
 }
