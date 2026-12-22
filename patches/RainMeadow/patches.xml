@@ -220,7 +220,7 @@
     When one player reaches the light in the void sea, everyone in the game gets the ending and the host’s campaign is saved as finished. The host and each other player need this fix.
   </patch>
   <patch number="76" id="rainmeadow.room-items" revision="1" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Doubled items in a new room">
-    Stops fruit, rocks, spears and other items from being placed twice when players enter a new room at the same moment. Each player needs this fix. A player without it can still add a second set.
+    Stops fruit, rocks, spears and other items from being placed twice when players enter a new room at the same moment. Each guest needs this fix. A guest without it can still add a second set.
   </patch>
   <patch number="77" id="rainmeadow.spectating-host" revision="1" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Empty regions and rooms while watching a friend">
     Fixes a new region having no creatures when the host was watching a friend through the player list while going through the gate. Also fixes missing rocks and spears in new rooms you enter while your camera is on a friend. The host needs this fix, and so does each player who watches others.
