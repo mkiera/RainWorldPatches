@@ -14,6 +14,9 @@ If a patch shows **Waiting for players**, check who needs it below. Those player
 
 | # | Patch source | Revision | What it fixes | Related PR |
 | ---: | --- | ---: | --- | --- |
+| 94 | [Shared food for sick Hunters](SickHunterFood.cs#L7) | 1 | Makes the food bar shared again in a Hunter campaign that has run out of cycles, so a meal of one player counts for everyone. The host and each guest need this fix. |  |
+| 93 | [Ending an Expedition in the Depths together](DepthsEnding.cs#L8) | 1 | When one player ends the Expedition in the Depths, everyone in the game gets the win screen and the points. The host and each other player need this fix. |  |
+| 92 | [Expedition challenges after a lost cycle](ChallengeRetry.cs#L7) | 1 | Fixes a guest being unable to finish an Expedition challenge again after the cycle in which it was finished was lost or restarted. Each guest needs this fix. |  |
 | 85 | [Mushroom slow motion that never ends](MushroomTime.cs#L7) | 1 | Ends a mushroom’s slow motion after its normal time when the host died and the body is gone, for example in a pit. The host needs this fix. If the host does not have it, each guest with this fix is still helped. |  |
 | 84 | [Stuck on the sleep screen after the host leaves](NewHostScreen.cs#L7) | 1 | Takes you back to the lobby menu when the host leaves the lobby while you are on the sleep or death screen, where READY no longer did anything. You are then the host and start from your own save. The player who becomes the host needs this fix. |  |
 | 83 | [Extra traffic after visiting Five Pebbles](GoneObjects.cs#L8) | 1 | Stops your game from sending the host constant updates about pearls and neuron flies that no longer exist after you leave Five Pebbles. Each guest who visits him needs this fix. |  |
