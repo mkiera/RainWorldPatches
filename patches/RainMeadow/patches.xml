@@ -199,6 +199,6 @@
     Returns a guest to the Story menu instead of freezing or loading into the old cycle when the host leaves or dies while they join. The guest needs this fix. If only the host has it, the guest can still freeze when the host leaves, but the host can always continue after dying.
   </patch>
   <patch number="69" id="rainmeadow.rubicon-iterators" revision="1" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Moon and Five Pebbles in Rubicon">
-    Fixes a frozen screen when you follow another Saint to Moon and Five Pebbles in Rubicon or come back to their room. Each player needs this fix.
+    Fixes a frozen screen when you follow another Saint to Moon and Five Pebbles in Rubicon or come back to their room. The player who follows or comes back needs this fix.
   </patch>
 </patches>

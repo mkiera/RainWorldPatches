@@ -14,7 +14,7 @@ If a patch shows **Waiting for players**, check who needs it below. Those player
 
 | # | Patch source | Revision | What it fixes | Related PR |
 | ---: | --- | ---: | --- | --- |
-| 69 | [Moon and Five Pebbles in Rubicon](RubiconIterators.cs#L8) | 1 | Fixes a frozen screen when you follow another Saint to Moon and Five Pebbles in Rubicon or come back to their room. Each player needs this fix. |  |
+| 69 | [Moon and Five Pebbles in Rubicon](RubiconIterators.cs#L8) | 1 | Fixes a frozen screen when you follow another Saint to Moon and Five Pebbles in Rubicon or come back to their room. The player who follows or comes back needs this fix. |  |
 | 68 | [Joining as the host’s cycle ends](LateStoryStart.cs#L8) | 1 | Returns a guest to the Story menu instead of freezing or loading into the old cycle when the host leaves or dies while they join. The guest needs this fix. If only the host has it, the guest can still freeze when the host leaves, but the host can always continue after dying. |  |
 | 65 | [White screen when rejoining Story](StaleStoryMenu.cs#L7) | 1 | Returns you to the main menu instead of leaving a white screen if the lobby closes while the Story menu is opening. The player joining needs this fix. |  |
 | 64 | [Players left behind at a region gate](StaleShortcutRoom.cs#L6) | 1 | Fixes players getting stuck on opposite sides of a gate when a creature leaves a shortcut in the previous region. The player receiving the late message needs this fix. |  |
