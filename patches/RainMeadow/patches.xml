@@ -282,4 +282,13 @@
   <patch number="94" id="rainmeadow.sick-hunter-food" revision="1" scope="shared" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Shared food for sick Hunters">
     Makes the food bar shared again in a Hunter campaign that has run out of cycles, so a meal of one player counts for everyone. The host and each guest need this fix.
   </patch>
+  <patch number="95" id="rainmeadow.player-list-input" revision="1" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Unable to move after pausing with the player list open">
+    Lets your slugcat move again after the pause menu or the map closed the player list, when Stop Inputs While Spectating is on. Each player who uses that option needs this fix.
+  </patch>
+  <patch number="96" id="rainmeadow.watched-friend-leaves" revision="1" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Creatures disappearing when a watched friend leaves">
+    Keeps the creatures and items near a friend when that friend leaves the game while you watch them through the player list. The host needs this fix, and so does each player who watches others.
+  </patch>
+  <patch number="97" id="rainmeadow.carried-host-food" revision="1" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="No food left after the host’s body is gone">
+    Fixes the group waking up with no food after a good night when a vulture carried the dead host away. The next cycle starts with the food that was left. The host needs this fix.
+  </patch>
 </patches>

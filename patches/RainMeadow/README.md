@@ -14,6 +14,9 @@ If a patch shows **Waiting for players**, check who needs it below. Those player
 
 | # | Patch source | Revision | What it fixes | Related PR |
 | ---: | --- | ---: | --- | --- |
+| 97 | [No food left after the host’s body is gone](CarriedHostFood.cs#L9) | 1 | Fixes the group waking up with no food after a good night when a vulture carried the dead host away. The next cycle starts with the food that was left. The host needs this fix. |  |
+| 96 | [Creatures disappearing when a watched friend leaves](WatchedFriendLeaves.cs#L8) | 1 | Keeps the creatures and items near a friend when that friend leaves the game while you watch them through the player list. The host needs this fix, and so does each player who watches others. |  |
+| 95 | [Unable to move after pausing with the player list open](PlayerListInput.cs#L7) | 1 | Lets your slugcat move again after the pause menu or the map closed the player list, when Stop Inputs While Spectating is on. Each player who uses that option needs this fix. |  |
 | 94 | [Shared food for sick Hunters](SickHunterFood.cs#L7) | 1 | Makes the food bar shared again in a Hunter campaign that has run out of cycles, so a meal of one player counts for everyone. The host and each guest need this fix. |  |
 | 93 | [Ending an Expedition in the Depths together](DepthsEnding.cs#L8) | 1 | When one player ends the Expedition in the Depths, everyone in the game gets the win screen and the points. The host and each other player need this fix. |  |
 | 92 | [Expedition challenges after a lost cycle](ChallengeRetry.cs#L7) | 1 | Fixes a guest being unable to finish an Expedition challenge again after the cycle in which it was finished was lost or restarted. Each guest needs this fix. |  |
