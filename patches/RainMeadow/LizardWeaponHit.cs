@@ -13,7 +13,7 @@ public sealed class LizardWeaponHit() : MeadowPatch(25)
             transpiler: new HarmonyMethod(typeof(LizardWeaponHit), nameof(SkipSecondHit)));
     }
 
-    private static IEnumerable<CodeInstruction> SkipSecondHit(IEnumerable<CodeInstruction> instructions)
+    private static IEnumerable<CodeInstruction> SkipSecondHit(IEnumerable<CodeInstruction> instructions, ILGenerator generator)
     {
         var code = instructions.ToList();
         int pending = code.FindIndex(i => i.operand is MethodInfo { Name: "get_isPending" });
@@ -22,15 +22,21 @@ public sealed class LizardWeaponHit() : MeadowPatch(25)
             code[pending + 2].opcode != OpCodes.Ldloc_0 || code[pending + 3].operand is not FieldInfo { Name: "owner" } ||
             code[pending + 4].operand is not FieldInfo { Name: "isMe" } || code[pending + 5].opcode != OpCodes.Brtrue ||
             weaponSource < 0 || weaponSource >= pending || code[weaponSource + 1].opcode != OpCodes.Stloc_3 ||
-            code[weaponSource].operand is not FieldInfo { FieldType.Name: "PhysicalObject" } source)
+            code[weaponSource].operand is not FieldInfo { FieldType.Name: "PhysicalObject" } source ||
+            !(code[weaponSource - 1].opcode == OpCodes.Ldloc_S || code[weaponSource - 1].opcode == OpCodes.Ldloc))
             throw new InvalidOperationException("Rain Meadow's lizard hit handling has changed.");
 
         // Meadow already forwarded this weapon collision to the lizard's owner. Keep the local impact.
         int original = code.FindLastIndex(i => i.opcode == OpCodes.Ldarg_1);
         if (original <= pending || code[original - 1].opcode != OpCodes.Ret || code[original].labels.Count == 0)
             throw new InvalidOperationException("Rain Meadow's lizard damage callback has changed.");
+        // A bomb's explosion is no collision. Only Meadow's own message carries it to the lizard's owner.
+        var explosion = generator.DefineLabel();
+        code[pending + 6].labels.Add(explosion);
         code.InsertRange(pending + 6,
         [
+            new(OpCodes.Ldloc_S, code[weaponSource - 1].operand),
+            new(OpCodes.Brtrue, explosion),
             new(OpCodes.Ldloc_3),
             new(OpCodes.Isinst, source.FieldType.Assembly.GetType("Weapon", true)),
             new(OpCodes.Brtrue, code[original].labels[0])
