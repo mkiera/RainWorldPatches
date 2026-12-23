@@ -14,6 +14,9 @@ If a patch shows **Waiting for players**, check who needs it below. Those player
 
 | # | Patch source | Revision | What it fixes | Related PR |
 | ---: | --- | ---: | --- | --- |
+| 114 | [Falling into a pit in Meadow mode](MeadowModePits.cs#L7) | 1 | Brings you back through a room exit after you fall into a pit in Meadow mode. Before, you could come out of a creature den. Each player needs this fix for their own character. |  |
+| 113 | [Five Pebbles in Meadow mode](MeadowModePebbles.cs#L7) | 1 | Stops Five Pebbles from attacking your slugcat without end in Meadow mode, where nobody can die. He still tells you to leave, but gravity stays off so you can reach the way out. Each player who visits him needs this fix. |  |
+| 112 | [Closing the game in Meadow mode](MeadowModeProgress.cs#L8) | 1 | Keeps your latest tokens and your place in Meadow mode when you close the game window or lose your lobby while you play. Each player needs this fix for their own progress. A game that crashes can still lose the last minutes. |  |
 | 94 | [Shared food for sick Hunters](SickHunterFood.cs#L7) | 1 | Makes the food bar shared again in a Hunter campaign that has run out of cycles, so a meal of one player counts for everyone. The host and each guest need this fix. |  |
 | 93 | [Ending an Expedition in the Depths together](DepthsEnding.cs#L8) | 1 | When one player ends the Expedition in the Depths, everyone in the game gets the win screen and the points. The host and each other player need this fix. |  |
 | 92 | [Expedition challenges after a lost cycle](ChallengeRetry.cs#L7) | 1 | Fixes a guest being unable to finish an Expedition challenge again after the cycle in which it was finished was lost or restarted. Each guest needs this fix. |  |
