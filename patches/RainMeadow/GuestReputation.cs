@@ -8,7 +8,7 @@ namespace RWCompanion.Patches.RainMeadow;
 public sealed class GuestReputation() : PeerPatch(98)
 {
     private const byte Change = 0, Ask = 1, Table = 2;
-    private const int CellsPerPacket = 100;
+    private const int CellsPerPacket = 140;
     private static readonly object Here = new();
     private static GuestReputation? active;
     // Whose game decides about the event that runs now. Every copy in the room can see the same event.
@@ -127,10 +127,12 @@ public sealed class GuestReputation() : PeerPatch(98)
         Get(Get(Get(Get(running, "game"), "rainWorld"), "progression"), "regionNames") as string[];
     private string Community(int index) => (string)Call(Get(community.BaseType, "values")!, "GetEntry", index + 1)!;
 
-    private static uint Layout(object running)
+    // Both games must agree on the meaning of a cell's number.
+    private uint Layout(object running)
     {
         uint hash = 2166136261;
-        foreach (char letter in string.Join("|", Regions(running) ?? [])) hash = unchecked((hash ^ letter) * 16777619);
+        var names = Enumerable.Range(0, Opinions(running).GetLength(0)).Select(Community).Concat(Regions(running) ?? []);
+        foreach (char letter in string.Join("|", names)) hash = unchecked((hash ^ letter) * 16777619);
         return hash;
     }
 
@@ -157,8 +159,9 @@ public sealed class GuestReputation() : PeerPatch(98)
         if (!IsHost)
         {
             if (received) return;
-            Send(Host!, writer => Head(writer, Ask, generation, cycle));
-            next = now + 250;
+            // The answer is several packets, so asking faster would only queue them up behind each other.
+            Send(Host!, writer => Head(writer, Ask, generation, cycle), false);
+            next = now + 1000;
             return;
         }
         // A long load can end the connection for a moment, and changes made meanwhile did not arrive.
@@ -181,39 +184,33 @@ public sealed class GuestReputation() : PeerPatch(98)
         shyness = (float)Get(Communities(running), "scavengerShyness")!;
     }
 
-    // The whole table without `before`, else what changed since. The last packet of each carries the end mark.
+    // The whole table without `before`, else what changed since.
     private void SendTable(object peer, object running, uint generation, int cycle, float[,,]? before)
     {
         var table = Opinions(running);
-        var packets = new List<(string Name, List<int> Cells)>();
-        for (int i = 0; i < table.GetLength(0); i++)
+        int width = table.GetLength(1);
+        var cells = Enumerable.Range(0, table.GetLength(0) * width)
+            .Where(c => before == null || table[c / width, c % width, 0] != before[c / width, c % width, 0]).ToList();
+        int at = 0;
+        do
         {
-            var cells = Enumerable.Range(0, table.GetLength(1)).Where(j => before == null || table[i, j, 0] != before[i, j, 0]).ToList();
-            for (int at = 0; at < cells.Count; at += CellsPerPacket)
-                packets.Add((Community(i), cells.Skip(at).Take(CellsPerPacket).ToList()));
-        }
-        if (packets.Count == 0) packets.Add(("", []));
-        for (int p = 0; p < packets.Count; p++)
-        {
-            var (name, cells) = packets[p];
-            int row = IndexOf(table, name);
-            bool last = p == packets.Count - 1;
+            var part = cells.Skip(at).Take(CellsPerPacket).ToList();
+            at += CellsPerPacket;
             Send(peer, writer =>
             {
                 Head(writer, Table, generation, cycle);
                 writer.Write(Layout(running));
                 writer.Write((float)Get(Communities(running), "scavengerShyness")!);
                 writer.Write(before == null);
-                writer.Write(last);
-                writer.Write(name);
-                writer.Write((byte)cells.Count);
-                foreach (int cell in cells)
+                writer.Write(at >= cells.Count);
+                writer.Write((byte)part.Count);
+                foreach (int cell in part)
                 {
                     writer.Write((ushort)cell);
-                    writer.Write(table[row, cell, 0]);
+                    writer.Write(table[cell / width, cell % width, 0]);
                 }
             });
-        }
+        } while (at < cells.Count);
     }
 
     private int IndexOf(float[,,] table, string name)
@@ -262,15 +259,15 @@ public sealed class GuestReputation() : PeerPatch(98)
         var loaded = (float[,,])Get(Communities(running), "loadedPlayerOpinions")!;
         float shy = reader.ReadSingle();
         bool whole = reader.ReadBoolean(), last = reader.ReadBoolean();
-        int row = IndexOf(table, reader.ReadString()), count = reader.ReadByte();
-        if (!ReferenceEquals(session?.Target, running) || row < 0 && count > 0) return;
+        int width = table.GetLength(1), count = reader.ReadByte();
+        if (!ReferenceEquals(session?.Target, running)) return;
         for (int i = 0; i < count; i++)
         {
             int cell = reader.ReadUInt16();
             float value = reader.ReadSingle();
-            if (cell >= table.GetLength(1) || !(Math.Abs(value) <= 1f)) return;
-            table[row, cell, 0] = value;
-            if (whole) loaded[row, cell, 0] = value;
+            if (cell >= table.GetLength(0) * width || !(Math.Abs(value) <= 1f)) return;
+            table[cell / width, cell % width, 0] = value;
+            if (whole) loaded[cell / width, cell % width, 0] = value;
         }
         Set(Communities(running), "scavengerShyness", shy);
         if (whole && last) received = true;
