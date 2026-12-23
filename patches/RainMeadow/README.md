@@ -14,6 +14,9 @@ If a patch shows **Waiting for players**, check who needs it below. Those player
 
 | # | Patch source | Revision | What it fixes | Related PR |
 | ---: | --- | ---: | --- | --- |
+| 108 | [Drown store left open after Respawn](OpenStoreRespawn.cs#L7) | 1 | Fixes the Drown store staying locked when you leave it open after buying Respawn. You could not buy items, and a second Respawn took your points and gave you a second slugcat. Each player who buys Respawn needs this fix. |  |
+| 107 | [Drown points for an ascension](AscensionPoints.cs#L7) | 1 | Gives Saint the points for an ascension in Drown once. Before, Saint’s own screen counted them twice and showed a higher score than the other players saw. It also fixes ascensions that gave no points to a guest. Each player who plays Saint needs this fix, and so does the host. |  |
+| 106 | [Drown points after Respawn](RespawnFoodPoints.cs#L8) | 1 | Fixes Respawn in Drown also taking away the points you got from food. When a guest buys it, the other players now see the price come off too. Each player who buys Respawn needs this fix. |  |
 | 94 | [Shared food for sick Hunters](SickHunterFood.cs#L7) | 1 | Makes the food bar shared again in a Hunter campaign that has run out of cycles, so a meal of one player counts for everyone. The host and each guest need this fix. |  |
 | 93 | [Ending an Expedition in the Depths together](DepthsEnding.cs#L8) | 1 | When one player ends the Expedition in the Depths, everyone in the game gets the win screen and the points. The host and each other player need this fix. |  |
 | 92 | [Expedition challenges after a lost cycle](ChallengeRetry.cs#L7) | 1 | Fixes a guest being unable to finish an Expedition challenge again after the cycle in which it was finished was lost or restarted. Each guest needs this fix. |  |
