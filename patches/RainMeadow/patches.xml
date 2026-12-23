@@ -289,7 +289,7 @@
     Lets a neuron fly from Five Pebbles float on after you carry it into another room. Before, it hung still in the air once you let go. The player who carries it needs this fix.
   </patch>
   <patch number="103" id="rainmeadow.calm-hives" revision="1" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Beehives bursting after a dip in water">
-    Keeps a beehive calm after water or puffball spores calmed it, for the player who holds it and for a friend who takes it over. The player who holds the hive needs this fix.
+    Keeps a beehive calm after water or puffball spores calmed it, for the player who holds it and for a friend who takes it over. Each player who holds the hive needs this fix.
   </patch>
   <patch number="104" id="rainmeadow.bomb-hits" revision="1" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Bombs hurting twice">
     Stops one scavenger bomb or singularity bomb from hurting a creature again for each other player in the room. The player whose game controls the creature needs this fix, usually the one who entered the room first.

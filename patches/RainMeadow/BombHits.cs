@@ -64,20 +64,20 @@ public sealed class BombHits() : MeadowPatch(104)
         return true;
     }
 
-    private static bool OwnBlast(object[] __args)
+    private static bool OwnBlast(Delegate __0, object __1, object? __2, object? __3, object? __4, object? __5, object? __6, object? __7, object? __8)
     {
         bool nested = _applying;
         if (!nested)
         {
             if (Get(_manager, "lobby") is not { } lobby || Get(lobby, "gameMode")?.GetType().Name == "MeadowGameMode" ||
-                Get(_rpc, "currentRPCEvent") != null || !IsBombBlast(Get(__args[1], "room"))) return true;
-            var creature = Call(_extensions, "GetOnlineObject", Get(__args[1], "abstractPhysicalObject"));
+                Get(_rpc, "currentRPCEvent") != null || !IsBombBlast(Get(__1, "room"))) return true;
+            var creature = Call(_extensions, "GetOnlineObject", Get(__1, "abstractPhysicalObject"));
             if (!Controls(creature)) return true;
             if (!Count(creature!, Get(_manager, "mePlayer")!)) return false;
         }
         // A lizard's own damage method calls the creature one, which is the same hit.
         _applying = true;
-        try { ((Delegate)__args[0]).DynamicInvoke(__args.Skip(1).ToArray()); }
+        try { __0.DynamicInvoke(__1, __2, __3, __4, __5, __6, __7, __8); }
         finally { _applying = nested; }
         return false;
     }
