@@ -75,7 +75,7 @@
   <patch number="24" id="rainmeadow.tutorial-rain" revision="1" modules="6ee103bb-564b-4435-a94d-1bf3531bff11 eb0c17cd-0935-4a35-839d-f843120d01cb" name="Frozen rain timer in the tutorial">
     Fixes the rain timer getting stuck after the host dies or another player reaches a checkpoint. The player controlling the region needs this fix.
   </patch>
-  <patch number="25" id="rainmeadow.lizard-hit" revision="1" modules="6ee103bb-564b-4435-a94d-1bf3531bff11 eb0c17cd-0935-4a35-839d-f843120d01cb" name="Double damage from spears">
+  <patch number="25" id="rainmeadow.lizard-hit" revision="2" modules="6ee103bb-564b-4435-a94d-1bf3531bff11 eb0c17cd-0935-4a35-839d-f843120d01cb" name="Double damage from spears">
     Fixes one spear hit counting twice when another player controls the lizard. The player who throws the spear needs this fix.
   </patch>
   <patch number="26" id="rainmeadow.box-worm-larva" revision="1" modules="6ee103bb-564b-4435-a94d-1bf3531bff11 eb0c17cd-0935-4a35-839d-f843120d01cb" name="Box worm larvae stuck after removal">
@@ -292,7 +292,7 @@
     Keeps a beehive calm after water or puffball spores calmed it, for the player who holds it and for a friend who takes it over. Each player who holds the hive needs this fix.
   </patch>
   <patch number="104" id="rainmeadow.bomb-hits" revision="1" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Bombs hurting twice">
-    Stops one scavenger bomb or singularity bomb from hurting a creature again for each other player in the room. The player whose game controls the creature needs this fix, usually the one who entered the room first.
+    Stops one scavenger bomb, singularity bomb or explosive spear from hurting a creature again for each other player in the room. The player whose game controls the creature needs this fix, usually the one who entered the room first.
   </patch>
   <patch number="105" id="rainmeadow.toll-wave" revision="1" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Scavengers waving you through a toll">
     Shows the guard at a scavenger toll waving your friend through. Before, the guard’s arms stood still and your log filled with errors. Each player who watches needs this fix.
