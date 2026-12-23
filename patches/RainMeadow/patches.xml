@@ -264,4 +264,13 @@
   <patch number="88" id="rainmeadow.late-arena-settings" revision="1" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Arena settings changed after you joined">
     Starts your match with the wildlife, rain timer and Aggressive AI settings the host chose last. Before, a change made after you joined was missed, so you could see open dens in Drown and get stuck in one. Your own saved settings stay as they are. Each guest needs this fix.
   </patch>
+  <patch number="89" id="rainmeadow.late-arena-player" revision="1" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Joining as an Arena match starts">
+    Fixes a player who presses READY just as an Arena round loads playing in it without being counted. That player got no score, and the round could end while they were alive. With this fix on the host, the late player takes part. With it on the late player only, they wait in the lobby and join the next level.
+  </patch>
+  <patch number="90" id="rainmeadow.arena-list-length" revision="1" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Arena stops updating after 256 kills">
+    Fixes guests getting no more scores or match updates from the host once one player has 256 kills. It also lets guests join and play when the playlist has more than 255 levels. The host needs this fix. The guests’ result screens then show the first 255 kills of a player. Scores stay complete.
+  </patch>
+  <patch number="91" id="rainmeadow.unshared-stomach-item" revision="1" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Artificer freezing with bombs turned off">
+    Fixes Artificer standing still for everyone else after swallowing a rock in an Arena lobby with bombs turned off. The same happened with a swallowed beehive when bees are off. The player who swallows the item needs this fix. The others do not see the item in the stomach.
+  </patch>
 </patches>
