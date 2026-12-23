@@ -282,4 +282,13 @@
   <patch number="94" id="rainmeadow.sick-hunter-food" revision="1" scope="shared" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Shared food for sick Hunters">
     Makes the food bar shared again in a Hunter campaign that has run out of cycles, so a meal of one player counts for everyone. The host and each guest need this fix.
   </patch>
+  <patch number="109" id="rainmeadow.direct-connect-warning" revision="1" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Direct Connect warning that returns">
+    Fixes the warning about an address outside your network coming back after you press YES. It kept the lobby closed, and a second YES threw you out. The player who joins with Direct Connect needs this fix.
+  </patch>
+  <patch number="110" id="rainmeadow.heartbeat-echo" revision="1" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Rising ping after short freezes">
+    Stops the extra messages that two games on a LAN or a VPN keep sending each other after one of them froze for a moment. They never ended, and each freeze added more. For each pair of players, one of the two needs this fix.
+  </patch>
+  <patch number="111" id="rainmeadow.meadow-map-icons" revision="1" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Player icons missing from the Meadow map">
+    Keeps your own icon and the icons of the players in your region on the map after you go through a region gate in Meadow mode. Each player who wants to see the icons needs this fix.
+  </patch>
 </patches>
