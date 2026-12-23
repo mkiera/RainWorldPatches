@@ -286,7 +286,7 @@
     Fixes Respawn in Drown also taking away the points you got from food. When a guest buys it, the other players now see the price come off too. Each player who buys Respawn needs this fix.
   </patch>
   <patch number="107" id="rainmeadow.ascension-points" revision="1" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Drown points for an ascension">
-    Gives Saint the points for an ascension in Drown once. Before, Saint’s own screen counted them twice and showed a higher score than the other players saw. It also fixes ascensions that gave no points to a guest. Each player who plays Saint needs this fix, and so does the host.
+    Gives Saint the points for an ascension in Drown once. Before, Saint’s own screen counted them twice and showed a higher score than the other players saw. It also gives a guest the points for ascensions that the host’s game missed. Each player who plays Saint needs this fix.
   </patch>
   <patch number="108" id="rainmeadow.open-store-respawn" revision="1" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Drown store left open after Respawn">
     Fixes the Drown store staying locked when you leave it open after buying Respawn. You could not buy items, and a second Respawn took your points and gave you a second slugcat. Each player who buys Respawn needs this fix.
