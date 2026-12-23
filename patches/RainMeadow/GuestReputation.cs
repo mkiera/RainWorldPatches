@@ -158,7 +158,7 @@ public sealed class GuestReputation() : PeerPatch(98)
         {
             if (received) return;
             Send(Host!, writer => Head(writer, Ask, generation, cycle));
-            next = now + 1000;
+            next = now + 250;
             return;
         }
         // A long load can end the connection for a moment, and changes made meanwhile did not arrive.
