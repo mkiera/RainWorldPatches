@@ -273,4 +273,13 @@
   <patch number="91" id="rainmeadow.unshared-stomach-item" revision="1" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Artificer freezing with bombs turned off">
     Fixes Artificer standing still for everyone else after swallowing a rock in an Arena lobby with bombs turned off. The same happened with a swallowed beehive when bees are off. The player who swallows the item needs this fix. The others do not see the item in the stomach.
   </patch>
+  <patch number="92" id="rainmeadow.challenge-retry" revision="1" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Expedition challenges after a lost cycle">
+    Fixes a guest being unable to finish an Expedition challenge again after the cycle in which it was finished was lost or restarted. Each guest needs this fix.
+  </patch>
+  <patch number="93" id="rainmeadow.depths-ending" revision="1" scope="shared" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Ending an Expedition in the Depths together">
+    When one player ends the Expedition in the Depths, everyone in the game gets the win screen and the points. The host and each other player need this fix.
+  </patch>
+  <patch number="94" id="rainmeadow.sick-hunter-food" revision="1" scope="shared" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Shared food for sick Hunters">
+    Makes the food bar shared again in a Hunter campaign that has run out of cycles, so a meal of one player counts for everyone. The host and each guest need this fix.
+  </patch>
 </patches>
