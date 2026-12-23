@@ -330,4 +330,13 @@
   <patch number="111" id="rainmeadow.meadow-map-icons" revision="1" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Player icons missing from the Meadow map">
     Keeps your own icon and the icons of the players in your region on the map after you go through a region gate in Meadow mode. Each player who wants to see the icons needs this fix.
   </patch>
+  <patch number="112" id="rainmeadow.meadow-mode-progress" revision="1" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Closing the game in Meadow mode">
+    Keeps your latest tokens and your place in Meadow mode when you close the game window or lose your lobby while you play. Each player needs this fix for their own progress. A game that crashes can still lose the last minutes.
+  </patch>
+  <patch number="113" id="rainmeadow.meadow-mode-pebbles" revision="1" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Five Pebbles in Meadow mode">
+    Stops Five Pebbles from attacking your slugcat without end in Meadow mode, where nobody can die. He still tells you to leave, but gravity stays off so you can reach the way out. Each player who visits him needs this fix.
+  </patch>
+  <patch number="114" id="rainmeadow.meadow-mode-pits" revision="1" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Falling into a pit in Meadow mode">
+    Brings you back through a room exit after you fall into a pit in Meadow mode. Before, you could come out of a creature den. Each player needs this fix for their own character.
+  </patch>
 </patches>
