@@ -135,7 +135,13 @@
       "multiplayer": "With only the host patched, a guest’s creature in the host’s room stays in its den until the next cycle."
     },
     "rainmeadow.tamed-friends": {
-      "multiplayer": "With one player patched, the lizard only takes the wrong friend while the other player’s game controls it."
+      "multiplayer": "With one player patched, the lizard only takes the wrong friend while the other player’s game controls it. After a sleep, only the host’s game can give a lizard back to the guest who tamed it."
+    },
+    "rainmeadow.guest-reputation": {
+      "multiplayer": "Without the fix on both sides, a guest’s kills and gifts are forgotten after the sleep, as before. It does not cover Expeditions."
+    },
+    "rainmeadow.corpse-karma": {
+      "multiplayer": "With only the host patched, the body is still worth one karma less when the guest carries it."
     },
     "rainmeadow.guest-kills": {
       "multiplayer": "Very small creatures and creatures that die without a slugcat’s attack return in the next cycle."

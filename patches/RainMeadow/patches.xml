@@ -222,8 +222,8 @@
   <patch number="74" id="rainmeadow.den-creatures" revision="1" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Creatures lost in their dens">
     Fixes creatures that go into their den in a shared room and then never come out or no longer exist in the next cycle. The host needs this fix. Each guest needs it too, to see creatures that leave their den before the guest enters the room. Creatures already missing from your save do not come back.
   </patch>
-  <patch number="75" id="rainmeadow.tamed-friends" revision="1" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Tamed lizards that switch to your friend">
-    Fixes a tamed lizard taking another player for the one who tamed it once that player’s game controls the lizard. Each player needs this fix.
+  <patch number="75" id="rainmeadow.tamed-friends" revision="2" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Tamed lizards that switch to your friend">
+    Fixes a tamed lizard taking another player for the one who tamed it once that player’s game controls the lizard. Each player needs this fix. With this fix on the host, a guest’s lizard also still belongs to that guest after the group sleeps. While the guest is away, it follows the host.
   </patch>
   <patch number="76" id="rainmeadow.room-items" revision="1" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Doubled items in a new room">
     Stops fruit, rocks, spears and other items from being placed twice when players enter a new room at the same moment. Each guest needs this fix. A guest without it can still add a second set.
@@ -281,5 +281,11 @@
   </patch>
   <patch number="94" id="rainmeadow.sick-hunter-food" revision="1" scope="shared" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Shared food for sick Hunters">
     Makes the food bar shared again in a Hunter campaign that has run out of cycles, so a meal of one player counts for everyone. The host and each guest need this fix.
+  </patch>
+  <patch number="98" id="rainmeadow.guest-reputation" revision="1" scope="shared" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="One reputation for the whole group">
+    Makes scavengers, lizards and other creatures remember what a guest did after the group sleeps, such as a kill, a gift or a toll. All players share the host’s reputation, as in local co-op. The host and each guest need this fix.
+  </patch>
+  <patch number="99" id="rainmeadow.corpse-karma" revision="1" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Dead scavengers worth less karma to a guest">
+    Fixes a karma gate staying shut for Artificer when a guest carries a dead scavenger from an earlier cycle. The body now has the same karma for every player with this fix. Each guest needs it. The host needs it for bodies that a guest brings from another region.
   </patch>
 </patches>
