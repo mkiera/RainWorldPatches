@@ -14,6 +14,9 @@ If a patch shows **Waiting for players**, check who needs it below. Those player
 
 | # | Patch source | Revision | What it fixes | Related PR |
 | ---: | --- | ---: | --- | --- |
+| 108 | [Drown store left open after Respawn](OpenStoreRespawn.cs#L7) | 1 | Fixes the Drown store staying locked when you leave it open after buying Respawn. You could not buy items, and a second Respawn took your points and gave you a second slugcat. Each player who buys Respawn needs this fix. |  |
+| 107 | [Drown points for an ascension](AscensionPoints.cs#L8) | 1 | Gives Saint the points for an ascension in Drown once. Before, Saint’s own screen counted them twice and showed a higher score than the other players saw. It also gives a guest the points for ascensions that the host’s game missed. Each player who plays Saint needs this fix. |  |
+| 106 | [Drown points after Respawn](RespawnFoodPoints.cs#L8) | 1 | Fixes Respawn in Drown also taking away the points you got from food. When a guest buys it, the other players now see the price come off too. Each player who buys Respawn needs this fix. |  |
 | 105 | [Scavengers waving you through a toll](TollWave.cs#L7) | 1 | Shows the guard at a scavenger toll waving your friend through. Before, the guard’s arms stood still and your log filled with errors. Each player who watches needs this fix. |  |
 | 104 | [Bombs hurting twice](BombHits.cs#L8) | 1 | Stops one scavenger bomb, singularity bomb or explosive spear from hurting a creature again for each other player in the room. The player whose game controls the creature needs this fix, usually the one who entered the room first. |  |
 | 103 | [Beehives bursting after a dip in water](CalmHives.cs#L7) | 1 | Keeps a beehive calm after water or puffball spores calmed it, for the player who holds it and for a friend who takes it over. Each player who holds the hive needs this fix. |  |
