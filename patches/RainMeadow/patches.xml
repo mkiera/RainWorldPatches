@@ -321,4 +321,13 @@
   <patch number="108" id="rainmeadow.open-store-respawn" revision="1" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Drown store left open after Respawn">
     Fixes the Drown store staying locked when you leave it open after buying Respawn. You could not buy items, and a second Respawn took your points and gave you a second slugcat. Each player who buys Respawn needs this fix.
   </patch>
+  <patch number="109" id="rainmeadow.direct-connect-warning" revision="1" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Direct Connect warning that returns">
+    Fixes the warning about an address outside your network coming back after you press YES. It kept the lobby closed, and a second YES threw you out. The player who joins with Direct Connect needs this fix.
+  </patch>
+  <patch number="110" id="rainmeadow.heartbeat-echo" revision="1" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Rising ping after short freezes">
+    Stops the extra messages that two games on a LAN or a VPN keep sending each other after one of them froze for a moment. They never ended, and each freeze added more. For each pair of players, one of the two needs this fix.
+  </patch>
+  <patch number="111" id="rainmeadow.meadow-map-icons" revision="1" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Player icons missing from the Meadow map">
+    Keeps your own icon and the icons of the players in your region on the map after you go through a region gate in Meadow mode. Each player who wants to see the icons needs this fix.
+  </patch>
 </patches>
