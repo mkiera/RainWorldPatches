@@ -39,11 +39,14 @@ public sealed class WatchedFriendLeaves() : MeadowPatch(96)
         }
     }
 
-    // Meadow does not want a watching player to run a room, so a player who stands in it comes first.
+    // Meadow does not want a watching player to run things, so another player with that room loaded comes first.
     private static void Transfer(object resource, object entity, object me)
     {
-        var next = Get(me, watching.Name) is true ? Get(Get(entity, "currentlyJoinedResource"), "owner") : null;
-        if (next == null || Get(next, "hasLeft") is true || ReferenceEquals(next, Get(entity, "owner"))) next = me;
-        transfer.Invoke(resource, [entity, next]);
+        var room = Get(entity, "currentlyJoinedResource");
+        var next = Get(me, watching.Name) is true && !ReferenceEquals(room, resource)
+            ? Items(Get(room, "participants")).Prepend(Get(room, "owner") ?? me)
+                .FirstOrDefault(p => !ReferenceEquals(p, me) && !ReferenceEquals(p, Get(entity, "owner")) && Get(p, "hasLeft") is false)
+            : null;
+        transfer.Invoke(resource, [entity, next ?? me]);
     }
 }
