@@ -286,7 +286,7 @@
     Fixes a friend and everything they control standing still for up to a second when they walk toward a room with Long Legs. The player who freezes for others needs this fix, so each player should have it.
   </patch>
   <patch number="102" id="rainmeadow.carried-neurons" revision="1" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Neuron flies frozen after a pipe">
-    Lets a neuron fly from Five Pebbles float on after you carry it into another room. Before, it hung still in the air once you let go. The player who carries it needs this fix.
+    Lets a neuron fly from Five Pebbles float on after you carry it into another room. Before, it hung still in the air once you let go. Each player moves these flies on their own screen, so each player needs this fix to see it.
   </patch>
   <patch number="103" id="rainmeadow.calm-hives" revision="1" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Beehives bursting after a dip in water">
     Keeps a beehive calm after water or puffball spores calmed it, for the player who holds it and for a friend who takes it over. Each player who holds the hive needs this fix.
