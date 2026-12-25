@@ -14,6 +14,7 @@ If a patch shows **Waiting for players**, check who needs it below. Those player
 
 | # | Patch source | Revision | What it fixes | Related PR |
 | ---: | --- | ---: | --- | --- |
+| 115 | [Animals treating guests differently](GuestDifficulty.cs#L7) | 1 | Makes lizard bites as deadly for a guest as for the host, and makes vultures and scavengers near a guest judge you as they do near the host. The game adjusts this to how well the campaign goes, but a guest’s game skipped it. Each guest needs this fix. |  |
 | 114 | [Falling into a pit in Meadow mode](MeadowModePits.cs#L7) | 1 | Brings you back through a room exit after you fall into a pit in Meadow mode. Before, you could come out of a creature den. Each player needs this fix for their own character. |  |
 | 113 | [Five Pebbles in Meadow mode](MeadowModePebbles.cs#L7) | 1 | Stops Five Pebbles from attacking your slugcat without end in Meadow mode, where nobody can die. He still tells you to leave, but gravity stays off so you can reach the way out. Each player who visits him needs this fix. |  |
 | 112 | [Closing the game in Meadow mode](MeadowModeProgress.cs#L8) | 1 | Keeps your latest tokens and your place in Meadow mode when you close the game window or lose your lobby while you play. Each player needs this fix for their own progress. A game that crashes can still lose the last minutes. |  |

@@ -339,4 +339,7 @@
   <patch number="114" id="rainmeadow.meadow-mode-pits" revision="1" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Falling into a pit in Meadow mode">
     Brings you back through a room exit after you fall into a pit in Meadow mode. Before, you could come out of a creature den. Each player needs this fix for their own character.
   </patch>
+  <patch number="115" id="rainmeadow.guest-difficulty" revision="1" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Animals treating guests differently">
+    Makes lizard bites as deadly for a guest as for the host, and makes vultures and scavengers near a guest judge you as they do near the host. The game adjusts this to how well the campaign goes, but a guest’s game skipped it. Each guest needs this fix.
+  </patch>
 </patches>
