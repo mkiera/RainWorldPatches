@@ -339,4 +339,7 @@
   <patch number="114" id="rainmeadow.meadow-mode-pits" revision="1" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Falling into a pit in Meadow mode">
     Brings you back through a room exit after you fall into a pit in Meadow mode. Before, you could come out of a creature den. Each player needs this fix for their own character.
   </patch>
+  <patch number="117" id="rainmeadow.moon-gifts" revision="1" scope="shared" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Guests’ gifts to Looks to the Moon">
+    Makes Looks to the Moon remember after the group sleeps when a guest gives her a neuron or lets her read a pearl. Taking or eating one of her neurons now counts too, as it does for the host. Both the host and the guest who visits her need this fix.
+  </patch>
 </patches>

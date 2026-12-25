@@ -149,6 +149,9 @@
     "rainmeadow.late-arena-player": {
       "multiplayer": "A stock guest who presses READY in the last moments of the load can still get in uncounted, so guests should have it too."
     },
+    "rainmeadow.moon-gifts": {
+      "multiplayer": "Without the fix on both sides, Moon forgets the guest’s visit after the sleep, as before. Her smaller annoyances, such as a guest who walks away while she talks, are still forgotten."
+    },
     "rainmeadow.heartbeat-echo": {
       "upstream": "https://github.com/henpemaz/Rain-Meadow/pull/939",
       "multiplayer": "In a lobby of three or more, two players without the fix still send the extra messages to each other."
