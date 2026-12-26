@@ -342,4 +342,7 @@
   <patch number="117" id="rainmeadow.moon-gifts" revision="1" scope="shared" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Guests’ gifts to Looks to the Moon">
     Makes Looks to the Moon remember after the group sleeps when a guest gives her a neuron or lets her read a pearl. Taking or eating one of her neurons now counts too, as it does for the host. Both the host and the guest who visits her need this fix.
   </patch>
+  <patch number="118" id="rainmeadow.swallowed-bombs" revision="1" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Artificer’s bombs with bombs turned off">
+    Keeps a rock a rock when Artificer swallows it in an Arena match with bombs turned off. Before, it became a bomb that only Artificer could see, and its blast still hurt the other players. The player who plays Artificer needs this fix.
+  </patch>
 </patches>

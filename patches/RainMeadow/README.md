@@ -14,6 +14,7 @@ If a patch shows **Waiting for players**, check who needs it below. Those player
 
 | # | Patch source | Revision | What it fixes | Related PR |
 | ---: | --- | ---: | --- | --- |
+| 118 | [Artificer’s bombs with bombs turned off](SwallowedBombs.cs#L8) | 1 | Keeps a rock a rock when Artificer swallows it in an Arena match with bombs turned off. Before, it became a bomb that only Artificer could see, and its blast still hurt the other players. The player who plays Artificer needs this fix. |  |
 | 117 | [Guests’ gifts to Looks to the Moon](MoonGifts.cs#L8) | 1 | Makes Looks to the Moon remember after the group sleeps when a guest gives her a neuron or lets her read a pearl. Taking or eating one of her neurons now counts too, as it does for the host. Both the host and the guest who visits her need this fix. Without the fix on both sides, Moon forgets the guest’s visit after the sleep, as before. Her smaller annoyances, such as a guest who walks away while she talks, are still forgotten. |  |
 | 114 | [Falling into a pit in Meadow mode](MeadowModePits.cs#L7) | 1 | Brings you back through a room exit after you fall into a pit in Meadow mode. Before, you could come out of a creature den. Each player needs this fix for their own character. |  |
 | 113 | [Five Pebbles in Meadow mode](MeadowModePebbles.cs#L7) | 1 | Stops Five Pebbles from attacking your slugcat without end in Meadow mode, where nobody can die. He still tells you to leave, but gravity stays off so you can reach the way out. Each player who visits him needs this fix. |  |
