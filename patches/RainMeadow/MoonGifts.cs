@@ -74,10 +74,11 @@ public sealed class MoonGifts() : PeerPatch(117)
 
     private static void Taken() => taken++;
 
-    // Meadow keeps a neuron fly in its owner's game only. That game must control Moon before she makes the fly her own.
+    // Only its owner's game is sure to have a neuron fly. That game must control Moon before she makes the fly her own.
     private static void TookFly(object __instance, object __0)
     {
         if (active is not { Lobby: not null } patch || __0.GetType().Name != "SSOracleSwarmer" ||
+            patch.Online(Get(__0, "abstractPhysicalObject")) is { } fly && Get(fly, "isMine") is not true ||
             patch.Online(Get(Get(__instance, "oracle"), "abstractPhysicalObject")) is not { } moon || Get(moon, "isMine") is true) return;
         Set(__instance, "convertSwarmerCounter", 0);
         if (!ReferenceEquals(busy, __instance) && Get(moon, "isPending") is false && Get(moon, "isTransferable") is true &&
