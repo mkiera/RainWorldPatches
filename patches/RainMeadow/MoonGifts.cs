@@ -11,6 +11,7 @@ public sealed class MoonGifts() : PeerPatch(117)
     private static readonly string[] Counters = ["totalItemsBrought", "totalPearlsBrought", "miscPearlCounter"];
     private static MoonGifts? active;
     private static int taken;
+    private static object? busy;
     private readonly List<(uint Generation, int Cycle, Action<BinaryWriter> Write)> outbox = new();
     private readonly List<(uint Due, object Save, Action Apply)> shown = new();
     private uint seen;
@@ -25,6 +26,7 @@ public sealed class MoonGifts() : PeerPatch(117)
         shown.Clear();
         seen = 0;
         taken = 0;
+        busy = null;
     }
 
     protected override void InstallHooks(Harmony harmony, Assembly target)
@@ -39,10 +41,15 @@ public sealed class MoonGifts() : PeerPatch(117)
         thing = game.GetType("SLOracleBehaviorHasMark+MiscItemType", true)!;
         foreach (var name in Counters.Concat(["neuronsLeft", "totNeuronsGiven"]))
             if (AccessTools.DeclaredProperty(state, name)?.PropertyType != typeof(int)) throw new MissingMemberException(state.FullName, name);
+        if (AccessTools.DeclaredField(moon, "convertSwarmerCounter")?.FieldType != typeof(int)) throw new MissingFieldException(moon.FullName, "convertSwarmerCounter");
+        var shared = target.GetType("RainMeadow.RealizedSLOracleState", true)!;
+        if (AccessTools.DeclaredField(shared, "holdingObject") == null) throw new MissingFieldException(shared.FullName, "holdingObject");
         active = this;
 
         harmony.Patch(Method(game.GetType("Oracle", true)!, "Update"), prefix: Hook(nameof(BeforeUpdate)), postfix: Hook(nameof(AfterUpdate)));
         harmony.Patch(Method(moon, "ConvertingSSSwarmer"), postfix: Hook(nameof(Taken)));
+        harmony.Patch(Method(moon, "GrabObject"), postfix: Hook(nameof(TookFly)));
+        harmony.Patch(Method(shared, "ReadTo"), postfix: Hook(nameof(ReadMoon)));
         harmony.Patch(Method(marked, "NoLongerOnSpeakingTerms"), postfix: Hook(nameof(Angered)));
         harmony.Patch(Method(marked, "GrabObject"), prefix: Hook(nameof(BeforeGrab)), postfix: Hook(nameof(AfterGrab)));
     }
@@ -66,6 +73,19 @@ public sealed class MoonGifts() : PeerPatch(117)
     }
 
     private static void Taken() => taken++;
+
+    // Meadow keeps a neuron fly in its owner's game only. That game must control Moon before she makes the fly her own.
+    private static void TookFly(object __instance, object __0)
+    {
+        if (active is not { Lobby: not null } patch || __0.GetType().Name != "SSOracleSwarmer" ||
+            patch.Online(Get(Get(__instance, "oracle"), "abstractPhysicalObject")) is not { } moon || Get(moon, "isMine") is true) return;
+        Set(__instance, "convertSwarmerCounter", 0);
+        if (!ReferenceEquals(busy, __instance) && Get(moon, "isPending") is false && Get(moon, "isTransferable") is true &&
+            Get(Get(moon, "currentlyJoinedResource"), "isAvailable") is true) Call(moon, "Request");
+    }
+
+    private static void ReadMoon(object __instance, object __0) =>
+        busy = Get(__instance, "holdingObject") == null ? null : Get(Get(Get(__0, "apo"), "realizedObject"), "oracleBehavior");
 
     private static void AfterUpdate(object __instance, (object Moon, int Neurons, int Given, object? Likes)? __state, bool __runOriginal)
     {
