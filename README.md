@@ -11,6 +11,7 @@ Choose a mod to see what each patch fixes, who needs it in multiplayer and the r
 | --- | ---: | ---: | ---: | --- |
 | [Pearlcat](patches/Pearlcat/README.md) | 0 | 1 | 0 | Workshop 1.5.2 |
 | [Rain Meadow](patches/RainMeadow/README.md) | 115 | 0 | 0 | Workshop 1.16.3, Workshop 1.17.1, Release 1.17.2, Workshop 1.17.2 |
+| [Rotund World](patches/RotundWorld/README.md) | 1 | 0 | 0 | Workshop 1.11.24 |
 
 ## Check your game
 

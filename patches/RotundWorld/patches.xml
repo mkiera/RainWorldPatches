@@ -1,0 +1,6 @@
+<patches assembly="BellyPlus">
+  <module id="cb13c318-7b71-417d-b617-2dbf3cfcefb5" /> <!-- Workshop 1.11.24 -->
+  <patch number="119" id="rotundworld.hidden-passages" revision="1" name="Freeze before the sleep screen">
+    Fixes a shaking screen with no controls for a guest in Rain Meadow after a rest in a shelter. It happened when the host had more leftover food than the guest. Each guest who uses Rotund World needs this fix.
+  </patch>
+</patches>

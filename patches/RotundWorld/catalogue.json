@@ -1,0 +1,8 @@
+{
+  "name": "Rotund World",
+  "patches": {
+    "rotundworld.hidden-passages": {
+      "source": "HiddenPassages.cs"
+    }
+  }
+}
