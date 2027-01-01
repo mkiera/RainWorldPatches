@@ -351,4 +351,7 @@
   <patch number="120" id="rainmeadow.stuck-joining-dialog" revision="1" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Frozen lobby menu after joining">
     Fixes a lobby menu that ignores every button after you join a friend. The “Joining lobby” message could open again without being visible, so you could not start the game or leave. Each player who joins needs this fix.
   </patch>
+  <patch number="121" id="rainmeadow.missing-cells" revision="1" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="No Rarefaction Cell for players who join later">
+    Gives each player a Rarefaction Cell when the group already took one from Five Pebbles but has fewer cells than players. The missing cells appear in a shelter, next to the players who are in it. If the host is far away, they appear once the host comes back. This stops once Moon’s heart is running. The host needs this fix.
+  </patch>
 </patches>
