@@ -12,11 +12,11 @@ internal sealed class WatcherRun
         story.GetType().FullName == "RainMeadow.StoryGameMode" && EnumValue(Get(story, "currentCampaign")) == "Watcher"
             ? story : null;
 
-    internal static WatcherRun? Current(object? lobby)
+    internal static WatcherRun? Current(object? lobby, object? loading = null)
     {
         if (Campaign(lobby) is not { } story || Get(story, "campaignGeneration") is not uint generation ||
             Get(Get(Custom, "rainWorld"), "processManager") is not { } manager ||
-            Get(manager, "currentMainLoop") is not { } game || Get(game, "IsStorySession") is not true ||
+            (loading ?? Get(manager, "currentMainLoop")) is not { } game || Get(game, "IsStorySession") is not true ||
             EnumValue(Get(game, "StoryCharacter")) != "Watcher" || Get(game, "session") is not { } session ||
             Get(session, "saveState") is not { } save || EnumValue(Get(save, "saveStateNumber")) != "Watcher" ||
             Get(save, "cycleNumber") is not int cycle || Get(Get(game, "rainWorld"), "progression") is not { } progression ||

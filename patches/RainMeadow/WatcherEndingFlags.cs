@@ -8,6 +8,9 @@ public sealed class WatcherEndingFlags() : WatcherFlagsPatch(59)
 {
     private static WatcherEndingFlags? active;
 
+    private static void BeforeWorld(object __0) => active?.Load(__0);
+    private static void AfterWorld() => active?.Load(null);
+
     protected override void InstallHooks(Harmony harmony, Assembly target)
     {
         Register(harmony, ("SpinningTop", 2), ("SentientRot", 3), ("VoidWeaver", 4));
@@ -24,6 +27,9 @@ public sealed class WatcherEndingFlags() : WatcherFlagsPatch(59)
 public sealed class WatcherFinalWarp() : WatcherFlagsPatch(60)
 {
     private static WatcherFinalWarp? active;
+
+    private static void BeforeWorld(object __0) => active?.Load(__0);
+    private static void AfterWorld() => active?.Load(null);
 
     protected override void InstallHooks(Harmony harmony, Assembly target)
     {
@@ -56,7 +62,8 @@ public abstract class WatcherFlagsPatch(int number) : PeerPatch(number)
     private uint? generation;
     private byte? shared;
     private byte earned;
-    private int lastCycle = -1;
+    private int lastCycle = -1, sharedCycle = -1;
+    private object? loading;
 
     protected override bool Ready => base.Ready && Supports(Host);
     protected virtual byte ExtraBits => 0;
@@ -79,6 +86,10 @@ public abstract class WatcherFlagsPatch(int number) : PeerPatch(number)
             harmony.Patch(flag.GetGetMethod(), postfix: new HarmonyMethod(GetType(), "AfterRead"));
             harmony.Patch(flag.GetSetMethod(), postfix: new HarmonyMethod(GetType(), "AfterWrite"));
         }
+        var world = Type.GetType("OverWorld, Assembly-CSharp", true)!;
+        var load = AccessTools.DeclaredConstructor(world, [Type.GetType("RainWorldGame, Assembly-CSharp", true)!])
+            ?? throw new MissingMethodException(world.Name, ".ctor");
+        harmony.Patch(load, prefix: new HarmonyMethod(GetType(), "BeforeWorld"), finalizer: new HarmonyMethod(GetType(), "AfterWorld"));
     }
 
     protected override void Reset()
@@ -86,7 +97,15 @@ public abstract class WatcherFlagsPatch(int number) : PeerPatch(number)
         generation = null;
         shared = null;
         earned = 0;
-        lastCycle = -1;
+        lastCycle = sharedCycle = -1;
+    }
+
+    // The first region picks its rooms from these flags before the new game becomes the running process.
+    protected void Load(object? game)
+    {
+        loading = game;
+        if (game != null && Ready && !IsHost && WatcherRun.Current(Lobby, game) is { } run &&
+            generation == run.Generation && sharedCycle == run.Cycle && shared is byte bits) Apply(run.Session, bits);
     }
 
     private void SelectCampaign(uint current)
@@ -125,12 +144,13 @@ public abstract class WatcherFlagsPatch(int number) : PeerPatch(number)
             WatcherRun.Campaign(Lobby) is not { } story || Get(story, "campaignGeneration") is not uint id || id != current) return;
         SelectCampaign(current);
         shared = bits;
+        sharedCycle = cycle;
         if (WatcherRun.Current(Lobby) is { } run && run.Cycle == cycle) Apply(run.Session, bits);
     }
 
     private bool Guest(object data)
     {
-        if (!Ready || IsHost || WatcherRun.Current(Lobby) is not { } run ||
+        if (!Ready || IsHost || WatcherRun.Current(Lobby, loading) is not { } run ||
             !ReferenceEquals(data, run.Data)) return false;
         SelectCampaign(run.Generation);
         return true;

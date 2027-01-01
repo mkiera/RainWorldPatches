@@ -174,10 +174,10 @@
   <patch number="58" id="rainmeadow.watcher-ascension-credits" name="Missing Watcher Ascension credits" revision="2" scope="shared" modules="eb0c17cd-0935-4a35-839d-f843120d01cb">
     Fixes players missing the credits and the win when another Watcher ascends. Everyone in the lobby needs this fix.
   </patch>
-  <patch number="59" id="rainmeadow.watcher-ending-flags" name="Watcher routes after rejoining" revision="2" scope="shared" modules="eb0c17cd-0935-4a35-839d-f843120d01cb">
+  <patch number="59" id="rainmeadow.watcher-ending-flags" name="Watcher routes after rejoining" revision="3" scope="shared" modules="eb0c17cd-0935-4a35-839d-f843120d01cb">
     Fixes Watcher routes opening or staying closed based on a guest’s own endings instead of the host’s. Both the host and guest need this fix.
   </patch>
-  <patch number="60" id="rainmeadow.watcher-final-warp" name="Joining the Watcher’s final warp" revision="2" scope="shared" modules="eb0c17cd-0935-4a35-839d-f843120d01cb">
+  <patch number="60" id="rainmeadow.watcher-final-warp" name="Joining the Watcher’s final warp" revision="3" scope="shared" modules="eb0c17cd-0935-4a35-839d-f843120d01cb">
     Fixes returning guests missing the final warp sequence or the host’s Ascension. Both the host and guest need this fix.
   </patch>
   <patch number="61" id="rainmeadow.watcher-warp-sequence" revision="2" name="Watcher warp destinations" scope="shared" modules="eb0c17cd-0935-4a35-839d-f843120d01cb">
