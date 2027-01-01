@@ -357,4 +357,7 @@
   <patch number="122" id="rainmeadow.repeated-item-ids" revision="1" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Broken items after a restarted cycle">
     Fixes items breaking for you after the host restarts a cycle. For example, taking a Rarefaction Cell from Five Pebbles again could leave extra cells in the core and keep the core running for the host. Each player needs this fix for the items their own game creates.
   </patch>
+  <patch number="123" id="rainmeadow.meadow-mode-removed" revision="1" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Stuck after being removed in Meadow mode">
+    Brings you back to the lobby list when the host removes you during a game in Meadow mode. Before, the game froze and you had to close it. The player being removed needs this fix.
+  </patch>
 </patches>
