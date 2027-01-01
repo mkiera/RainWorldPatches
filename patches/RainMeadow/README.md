@@ -14,6 +14,7 @@ If a patch shows **Waiting for players**, check who needs it below. Those player
 
 | # | Patch source | Revision | What it fixes | Related PR |
 | ---: | --- | ---: | --- | --- |
+| 122 | [Broken items after a restarted cycle](RepeatedItemIds.cs#L8) | 1 | Fixes items breaking for you after the host restarts a cycle. For example, taking a Rarefaction Cell from Five Pebbles again could leave extra cells in the core and keep the core running for the host. Each player needs this fix for the items their own game creates. |  |
 | 121 | [No Rarefaction Cell for players who join later](MissingCells.cs#L8) | 1 | Gives each player a Rarefaction Cell when the group already took one from Five Pebbles but has fewer cells than players. The missing cells appear in a shelter where a player is, or once the host comes back to it. This stops when Moon’s heart runs. The host needs this fix. |  |
 | 120 | [Frozen lobby menu after joining](StuckJoiningDialog.cs#L8) | 1 | Fixes a lobby menu that ignores every button after you join a friend. The “Joining lobby” message could open again without being visible, so you could not start the game or leave. Each player who joins needs this fix. |  |
 | 118 | [Artificer’s bombs with bombs turned off](SwallowedBombs.cs#L8) | 1 | Keeps a rock a rock when Artificer swallows it in an Arena match with bombs turned off. Before, it became a bomb that only Artificer could see, and its blast still hurt the other players. The player who plays Artificer needs this fix. |  |
