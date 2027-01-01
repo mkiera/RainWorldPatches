@@ -37,7 +37,8 @@ For another mod, create a separate .NET Framework 4.8 project under `patches` wi
 
 Read the definitions once with `PatchManifest.Read(typeof(MyPatch).Assembly)`. The publisher reads the same resource without loading the DLL. It signs the descriptions and code together. The loader checks each patch’s `Definition` against the signed copy.
 
-Run `python3 build/catalogue.py` after editing the source or manifest. Commit the generated READMEs with the fix. Use the optional `catalogue.json` beside the manifest for upstream PR links, multiplayer notes and retired fixes.
+Run `python3 build/catalogue.py` after editing the source or manifest. Commit the generated READMEs with the fix. Use the optional `catalogue.json` beside the manifest for upstream PR links, multiplayer notes, retired fixes and clips.
+A clip is a GIF named `<number>-<patch ID after the last dot>.gif` in [RainWorldPatches-clips](https://github.com/mkiera/RainWorldPatches-clips). Push it there first, then add its number to `clips`.
 
 ## Offer a fix for testing
 

@@ -8,6 +8,7 @@ from xml.etree import ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 FEED = "https://github.com/mkiera/RainWorldPatches/releases/tag/mod-patches"
 COMPANION = "https://github.com/mkiera/RainWorldCompanion"
+CLIPS = "https://github.com/mkiera/RainWorldPatches-clips/blob/main"
 
 
 def cell(text):
@@ -45,6 +46,7 @@ def mod_page(path, all_ids, all_numbers):
     data = json.loads(meta.read_text(encoding="utf-8")) if meta.exists() else {}
     extra = data.get("patches", {})
     retired = data.get("retired", {})
+    clips = set(data.get("clips", []))
     name = cell(data.get("name", manifest.attrib["assembly"]))
     builds = {}
     for index, node in enumerate(manifest):
@@ -90,9 +92,12 @@ def mod_page(path, all_ids, all_numbers):
             beta_count += 1
         description = cell(" ".join([patch.text or "", info.get("multiplayer", "")]))
         groups.setdefault(labels, []).append(
-            f"| {number} | [{title}]({link}) | {attrs['revision']} | {description} | {upstream(info)} |")
+            f"| {number} | [{title}]({link}) | {attrs['revision']} | {description} | " +
+            (f"[Watch]({CLIPS}/{number}-{key.split('.')[-1]}.gif) | " if number in clips else " | " if clips else "") + f"{upstream(info)} |")
     if unknown := extra.keys() - active:
         raise ValueError(f"{meta}: unknown patch IDs {sorted(unknown)}")
+    if unknown := clips - {int(patch.attrib["number"]) for patch in manifest.findall("patch")}:
+        raise ValueError(f"{meta}: clips for unknown patches {sorted(unknown)}")
 
     if all_ids.intersection(active | retired.keys()) or all_numbers.intersection(used):
         raise ValueError(f"{path}: patch IDs and numbers must be unique across mods, including retired fixes")
@@ -111,8 +116,8 @@ def mod_page(path, all_ids, all_numbers):
                       "If a patch shows **Waiting for players**, check who needs it below. Those players must enable the same revision."])
     for labels, rows in groups.items():
         lines.extend(["", "## " + ", ".join(labels), "",
-                      "| # | Patch source | Revision | What it fixes | Related PR |",
-                      "| ---: | --- | ---: | --- | --- |", *rows])
+                      f"| # | Patch source | Revision | What it fixes | {'Clip | ' if clips else ''}Related PR |",
+                      f"| ---: | --- | ---: | --- | {'--- | ' if clips else ''}--- |", *rows])
     if retired:
         lines.extend(["", "## Retired patches", "", "| # | Patch | Included in | Related PR |",
                       "| ---: | --- | --- | --- |"])
