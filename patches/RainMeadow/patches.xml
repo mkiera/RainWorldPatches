@@ -348,4 +348,7 @@
   <patch number="118" id="rainmeadow.swallowed-bombs" revision="1" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Artificer’s bombs with bombs turned off">
     Keeps a rock a rock when Artificer swallows it in an Arena match with bombs turned off. Before, it became a bomb that only Artificer could see, and its blast still hurt the other players. The player who plays Artificer needs this fix.
   </patch>
+  <patch number="120" id="rainmeadow.stuck-joining-dialog" revision="1" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Frozen lobby menu after joining">
+    Fixes a lobby menu that ignores every button after you join a friend. The “Joining lobby” message could open again without being visible, so you could not start the game or leave. Each player who joins needs this fix.
+  </patch>
 </patches>
