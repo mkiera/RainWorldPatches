@@ -360,4 +360,7 @@
   <patch number="123" id="rainmeadow.meadow-mode-removed" revision="1" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Stuck after being removed in Meadow mode">
     Brings you back to the lobby list when the host removes you during a game in Meadow mode. Before, the game froze and you had to close it. The player being removed needs this fix.
   </patch>
+  <patch number="124" id="rainmeadow.unlock-notice" revision="1" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="White screen after an ending">
+    Fixes a white screen with empty buttons when you return to the lobby after an ending that unlocks something, such as Rivulet’s. The unlock message now shows first, and the lobby menu opens when you press CONTINUE. Each player needs this fix for their own screen.
+  </patch>
 </patches>
