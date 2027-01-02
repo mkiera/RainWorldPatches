@@ -18,11 +18,11 @@ public sealed class ShelterCell() : MeadowPatch(43)
 
     private static void KeepShelterPosition(object __instance, object __0, bool __result)
     {
-        // The tracker matches cells by type alone and can move a saved cell back to the core on load.
-        if (!__result || Text(__instance, "lastSeenRoom") != "RM_CORE"
-            || EnumValue(Get(__0, "type")) != "EnergyCell"
+        // The tracker matches cells by type alone and can move a saved cell to where another one was last seen.
+        if (!__result || EnumValue(Get(__0, "type")) != "EnergyCell"
             || Get(Get(_manager, "lobby"), "gameMode")?.GetType().FullName != "RainMeadow.StoryGameMode"
             || Get(__0, "Room") is not { } room || Get(room, "shelter") is not true
+            || Text(__instance, "lastSeenRoom") == Text(room, "name")
             || Text(Get(room, "world"), "name") != Text(__instance, "lastSeenRegion")) return;
 
         Call(__instance, "ChangeDesiredSpawnLocation", Get(__0, "pos"));

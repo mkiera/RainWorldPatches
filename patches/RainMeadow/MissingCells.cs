@@ -27,9 +27,7 @@ public sealed class MissingCells() : MeadowPatch(121)
         var world = game.Assembly.GetType("World", true)!;
         _world = AccessTools.Method(target.GetType("RainMeadow.Extensions", true)!, "GetResource", [world])
             ?? throw new MissingMethodException("RainMeadow.Extensions", "GetResource");
-        var save = game.Assembly.GetType("SaveState", true)!;
-        if (new[] { "regionStates", "regionLoadStrings", "objectTrackers" }.Any(name => AccessTools.Field(save, name) == null) ||
-            AccessTools.Field(game, "spawnedPendingObjects") == null)
+        if (AccessTools.Field(game, "spawnedPendingObjects") == null)
             throw new InvalidOperationException("The saved items of a campaign have changed.");
         harmony.Patch(AccessTools.DeclaredMethod(game, "Update"), postfix: new HarmonyMethod(typeof(MissingCells), nameof(Updated)));
     }
@@ -44,7 +42,7 @@ public sealed class MissingCells() : MeadowPatch(121)
         var cycle = _cycles.GetValue(__instance, _ => new Cycle { Taken = Get(misc, "pebblesEnergyTaken") is true });
         if (!cycle.Taken) return;
         if (Get(lobby, "isOwner") is not true || Get(misc, "moonHeartRestored") is true || Get(__instance, "spawnedPendingObjects") is not true ||
-            Get(Get(__instance, "manager"), "upcomingProcess") != null || Receiver(__instance, lobby, save) is not { } player)
+            Get(Get(__instance, "manager"), "upcomingProcess") != null || Receiver(__instance, lobby) is not { } player)
         {
             cycle.Ticks = 0;
             return;
@@ -59,7 +57,7 @@ public sealed class MissingCells() : MeadowPatch(121)
 
     private static object CellType => Get(FindType("MoreSlugcats.MoreSlugcatsEnums+AbstractObjectType"), "EnergyCell")!;
 
-    private static object? Receiver(object game, object lobby, object save)
+    private static object? Receiver(object game, object lobby)
     {
         if (Get(game, "world") is not { } world || _world.Invoke(null, [world]) is not { } session ||
             Get(session, "isActive") is not true || Get(session, "isOwner") is not true) return null;
@@ -76,35 +74,18 @@ public sealed class MissingCells() : MeadowPatch(121)
                 Get(Get(real, "shelterDoor"), "IsClosing") is true) continue;
             if (receiver == null || Get(owner, "isMe") is not true) receiver = body;
         }
-        return receiver != null && Cells(world, session, save) < players.Count ? receiver : null;
+        return receiver != null && Cells(world, session) < players.Count ? receiver : null;
     }
 
-    private static int Cells(object world, object session, object save)
+    private static int Cells(object world, object session)
     {
+        // A cell left in another region is out of reach, so it does not count.
         // An item in a pipe is in no room, but the online world still lists it.
         var here = new HashSet<object>(Items(Get(session, "activeEntities")).Select(e => Get(e, "apo")).Where(IsCell)!);
         foreach (var room in Items(Get(world, "abstractRooms")))
             here.UnionWith(Items(Get(room, "entities")).Where(IsCell));
-        int count = here.Count;
-        var region = Get(world, "region");
-        var loaded = Slots(Get(save, "regionStates"));
-        var stored = Slots(Get(save, "regionLoadStrings"));
-        var names = Slots(Get(Get(save, "progression"), "regionNames"));
-        for (int i = 0; i < names.Length; i++)
-        {
-            if (Get(region, "regionNumber") is int current && current == i) continue;
-            int left = loaded.ElementAtOrDefault(i) is { } state
-                ? Items(Get(state, "savedObjects")).Count(o => IsSavedCell((string)o))
-                : ((stored.ElementAtOrDefault(i) as string) ?? "").Split(["<rgC>"], StringSplitOptions.None).Count(IsSavedCell);
-            // The game brings a tracked cell back in the region where it was last seen.
-            if (left == 0 && Items(Get(save, "objectTrackers")).Any(t => EnumValue(Get(t, "repType")) == "EnergyCell" && Text(t, "lastSeenRegion") == (string?)names[i])) left = 1;
-            count += left;
-        }
-        return count;
+        return here.Count;
     }
-
-    private static object?[] Slots(object? value) => value is System.Collections.IEnumerable items ? items.Cast<object?>().ToArray() : [];
-    private static bool IsSavedCell(string item) => item.Contains("<oA>EnergyCell<oA>");
 
     private static bool IsCell(object? item) =>
         EnumValue(Get(item, "type")) == "EnergyCell" && Get(item, "destroyOnAbstraction") is not true && Get(item, "slatedForDeletion") is not true;

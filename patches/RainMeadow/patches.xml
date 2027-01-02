@@ -129,8 +129,8 @@
   <patch number="42" id="rainmeadow.core-shutdown" revision="1" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Five Pebbles stays powered after a cell is taken">
     Fixes the core staying on in your game when another player takes a Rarefaction Cell.
   </patch>
-  <patch number="43" id="rainmeadow.shelter-cell" revision="1" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Rarefaction Cell missing after sleep">
-    Stops a Rarefaction Cell from returning to Five Pebbles overnight when you left it in a shelter. The host needs this fix.
+  <patch number="43" id="rainmeadow.shelter-cell" revision="2" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Rarefaction Cell missing after sleep">
+    Keeps every Rarefaction Cell you left in a shelter there overnight. Before, one could go missing or return to the room where a cell was last seen. The host needs this fix.
   </patch>
   <patch number="44" id="rainmeadow.room-reattachment" revision="1" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Carried items appearing twice">
     Fixes seeing the same item twice when another player carries it into your room.
@@ -351,8 +351,8 @@
   <patch number="120" id="rainmeadow.stuck-joining-dialog" revision="1" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Frozen lobby menu after joining">
     Fixes a lobby menu that ignores every button after you join a friend. The “Joining lobby” message could open again without being visible, so you could not start the game or leave. Each player who joins needs this fix.
   </patch>
-  <patch number="121" id="rainmeadow.missing-cells" revision="1" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="No Rarefaction Cell for players who join later">
-    Gives each player a Rarefaction Cell when the group already took one from Five Pebbles but has fewer cells than players. The missing cells appear in a shelter where a player is, or once the host comes back to it. This stops when Moon’s heart runs. The host needs this fix.
+  <patch number="121" id="rainmeadow.missing-cells" revision="2" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="No Rarefaction Cell for players who join later">
+    Gives each player a Rarefaction Cell when the group took one from Five Pebbles but has fewer cells than players in the current region. The missing cells appear in a shelter where a player is, or once the host comes back to it. This stops when Moon’s heart runs. The host needs this fix.
   </patch>
   <patch number="122" id="rainmeadow.repeated-item-ids" revision="1" modules="eb0c17cd-0935-4a35-839d-f843120d01cb" name="Broken items after a restarted cycle">
     Fixes items breaking for you after the host restarts a cycle. For example, taking a Rarefaction Cell from Five Pebbles again could leave extra cells in the core and keep the core running for the host. Each player needs this fix for the items their own game creates.
